@@ -1,0 +1,289 @@
+{
+  "sources": {
+    "ev": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
+    "mochi": "https://bulbapedia.bulbagarden.net/wiki/Mochi"
+  },
+  "note": "Feather availability in BDSP and berry availability per game are not yet confirmed.",
+  "items": [
+    {
+      "id": "hp-up",
+      "name": "HP Up",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "hp", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "atk", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "def", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "spa", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "spd", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "carbos",
+      "name": "Carbos",
+      "group": "vitamin",
+      "effect": { "kind": "add", "stat": "spe", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "health-feather",
+      "name": "Health Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "hp", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "muscle-feather",
+      "name": "Muscle Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "atk", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "resist-feather",
+      "name": "Resist Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "def", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "genius-feather",
+      "name": "Genius Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "spa", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "clever-feather",
+      "name": "Clever Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "spd", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "swift-feather",
+      "name": "Swift Feather",
+      "group": "feather",
+      "effect": { "kind": "add", "stat": "spe", "amount": 1 },
+      "games": [
+        "swsh",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "health-mochi",
+      "name": "Health Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "hp", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "muscle-mochi",
+      "name": "Muscle Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "atk", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "resist-mochi",
+      "name": "Resist Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "def", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "genius-mochi",
+      "name": "Genius Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "spa", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "clever-mochi",
+      "name": "Clever Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "spd", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "swift-mochi",
+      "name": "Swift Mochi",
+      "group": "mochi",
+      "effect": { "kind": "add", "stat": "spe", "amount": 10 },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "fresh-start-mochi",
+      "name": "Fresh-Start Mochi",
+      "group": "mochi",
+      "effect": { "kind": "reset" },
+      "games": [
+        "sv"
+      ],
+      "source": "mochi"
+    },
+    {
+      "id": "pomeg-berry",
+      "name": "Pomeg Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "hp", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "kelpsy-berry",
+      "name": "Kelpsy Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "atk", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "qualot-berry",
+      "name": "Qualot Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "def", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "hondew-berry",
+      "name": "Hondew Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "spa", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "grepa-berry",
+      "name": "Grepa Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "spd", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    },
+    {
+      "id": "tamato-berry",
+      "name": "Tamato Berry",
+      "group": "berry",
+      "effect": { "kind": "reduce", "stat": "spe", "amount": 10 },
+      "games": [
+        "swsh",
+        "bdsp",
+        "sv"
+      ],
+      "source": "ev"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+import { z } from 'zod';
+import gamesJson from '../../data/games.json';
+import itemsJson from '../../data/items.json';
+import speciesJson from '../../data/species.json';
+import { GAME_IDS, STATS, type GameId, type GameRules, type ItemEffect, type RulesById } from '../rules/types';
+
+const statSchema = z.enum(STATS);
+const gameIdSchema = z.enum(GAME_IDS);
+const spreadSchema = z.object({
+  hp: z.number().int(),
+  atk: z.number().int(),
+  def: z.number().int(),
+  spa: z.number().int(),
+  spd: z.number().int(),
+  spe: z.number().int(),
+});
+
+const rule = <T extends z.ZodType>(value: T) =>
+  z.object({ value, verified: z.boolean(), source: z.string(), note: z.string().optional() });
+
+const gamesSchema = z.object({
+  sources: z.record(z.string(), z.url()),
+  games: z.array(
+    z.object({
+      id: gameIdSchema,
+      name: z.string(),
+      gen: z.union([z.literal(8), z.literal(9)]),
+      rules: z.object({
+        perStatCap: rule(z.number().int().positive()),
+        totalCap: rule(z.number().int().positive()),
+        powerItemBonus: rule(z.number().int().nonnegative()),
+        addItemCap: rule(z.number().int().positive()),
+        pokerus: rule(z.boolean()),
+        machoBrace: rule(z.boolean()),
+        benchedGainFull: rule(z.boolean()),
+      }),
+    }),
+  ),
+  assumptions: z.array(z.string()),
+});
+
+const effectSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('add'), stat: statSchema, amount: z.number().int().positive() }),
+  z.object({ kind: z.literal('reduce'), stat: statSchema, amount: z.number().int().positive() }),
+  z.object({ kind: z.literal('reset') }),
+]);
+
+const itemsSchema = z.object({
+  sources: z.record(z.string(), z.url()),
+  note: z.string(),
+  items: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      group: z.enum(['vitamin', 'feather', 'mochi', 'berry']),
+      effect: effectSchema,
+      games: z.array(gameIdSchema),
+      source: z.string(),
+    }),
+  ),
+});
+
+const speciesSchema = z.object({
+  source: z.url(),
+  generatedAt: z.string(),
+  note: z.string(),
+  species: z.array(
+    z.object({
+      id: z.string(),
+      dex: z.number().int().positive(),
+      name: z.string(),
+      form: z.string().optional(),
+      yield: spreadSchema,
+      games: z.array(gameIdSchema).min(1),
+    }),
+  ),
+});
+
+export const gamesData = gamesSchema.parse(gamesJson);
+export const itemsData = itemsSchema.parse(itemsJson);
+export const speciesData = speciesSchema.parse(speciesJson);
+
+export type GameInfo = (typeof gamesData.games)[number];
+export type ItemInfo = (typeof itemsData.items)[number] & { effect: ItemEffect };
+export type Species = (typeof speciesData.species)[number];
+
+export const games: GameInfo[] = gamesData.games;
+export const items: ItemInfo[] = itemsData.items;
+export const species: Species[] = speciesData.species;
+export const speciesById = new Map(species.map((s) => [s.id, s]));
+
+function flatten(g: GameInfo): GameRules {
+  const r = g.rules;
+  return {
+    id: g.id,
+    name: g.name,
+    gen: g.gen,
+    perStatCap: r.perStatCap.value,
+    totalCap: r.totalCap.value,
+    powerItemBonus: r.powerItemBonus.value,
+    addItemCap: r.addItemCap.value,
+    pokerus: r.pokerus.value,
+    machoBrace: r.machoBrace.value,
+    benchedGainFull: r.benchedGainFull.value,
+  };
+}
+
+export const rulesById = Object.fromEntries(games.map((g) => [g.id, flatten(g)])) as RulesById;
+
+export function gameName(id: GameId): string {
+  return rulesById[id].name;
+}
+
+/** Rule entries still marked unverified, for display in Settings and the HANDOFF. */
+export function unverifiedRules(): { game: string; rule: string; note?: string }[] {
+  return games.flatMap((g) =>
+    Object.entries(g.rules)
+      .filter(([, v]) => !v.verified)
+      .map(([k, v]) => ({ game: g.name, rule: k, note: v.note })),
+  );
+}
