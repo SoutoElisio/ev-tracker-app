@@ -24,12 +24,13 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 
 ## Known gaps / next sessions (suggested order)
 1. **Owner: Part 2 of the guide** (publish to GitHub Pages, install on the phone), then **Part 3** (APK). The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
-2. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
-3. Confirm the unverified rules above and flip `verified` in `data/games.json`.
-4. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
-5. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question from the plan doc settled).
-6. Beta (Gate 3): 10 testers log a full spread.
-7. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
+2. Android launcher icon is still the Capacitor default: generate it from `public/icon.svg` with `@capacitor/assets`.
+3. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
+4. Confirm the unverified rules above and flip `verified` in `data/games.json`.
+5. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
+6. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question from the plan doc settled).
+7. Beta (Gate 3): 10 testers log a full spread.
+8. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
 ## Gotchas
 - `data/species.json` is generated: fix `scripts/build-species.ts`, don't hand-edit the JSON. Game availability per species is approximate (used only to filter search; the picker has "search all").
