@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { items, rulesById, speciesById } from '../../data';
+import { games, items, rulesById, speciesById } from '../../data';
 import { remaining } from '../../rules/planner';
-import { HELD_ITEMS, HELD_ITEM_LABELS, spreadTotal, type EvSpread, type HeldItem } from '../../rules/types';
+import { HELD_ITEMS, HELD_ITEM_LABELS, spreadTotal, type EvSpread, type GameId, type HeldItem } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import EvBars from '../components/EvBars.vue';
 import StatInputs from '../components/StatInputs.vue';
@@ -19,6 +19,31 @@ const mon = computed(() => tracker.getMon(props.id));
 const rules = computed(() => (mon.value ? rulesById[mon.value.game] : rulesById.sv));
 const evs = computed(() => tracker.evsOf(props.id));
 const sp = computed(() => (mon.value ? speciesById.get(mon.value.speciesId) : undefined));
+
+// A Pokémon belongs to one game. Opening its page selects that game; switching the
+// selector away from it afterwards goes back to the new game's party.
+if (mon.value && tracker.game !== mon.value.game) tracker.game = mon.value.game;
+watch(
+  () => tracker.game,
+  (g) => {
+    if (mon.value && g !== mon.value.game) router.replace('/');
+  },
+);
+
+const otherGames = computed(() => games.filter((g) => g.id !== mon.value?.game));
+const moveTarget = ref<GameId | ''>('');
+function move() {
+  if (!mon.value || !moveTarget.value) return;
+  const to = rulesById[moveTarget.value];
+  const notes = [
+    mon.value.heldItem === 'macho-brace' && !to.machoBrace ? 'Its Macho Brace will be unequipped.' : '',
+    mon.value.pokerus && !to.pokerus ? 'Its Pokérus stays recorded but has no effect there.' : '',
+  ].filter(Boolean);
+  if (!confirm(`Move ${mon.value.nickname} to ${to.name}? ${notes.join(' ')}`.trim())) return;
+  tracker.moveToGame(props.id, moveTarget.value);
+  moveTarget.value = '';
+  showToast({ text: `${mon.value.nickname} is now in ${to.name}${mon.value.inParty ? '' : ' (in the box: party full)'}.` });
+}
 
 const heldItems = computed(() => HELD_ITEMS.filter((h) => h !== 'macho-brace' || rules.value.machoBrace));
 const gameItems = computed(() => items.filter((i) => mon.value && i.games.includes(mon.value.game)));
@@ -74,7 +99,8 @@ function remove() {
     <div class="row between">
       <div>
         <h2>{{ mon.nickname }}</h2>
-        <div class="small muted">{{ sp.name }} · #{{ sp.dex }} · {{ rules.name }} · {{ mon.inParty ? 'In party' : 'In box' }}</div>
+        <div class="small muted">{{ sp.name }} · #{{ sp.dex }} · {{ mon.inParty ? 'In party' : 'In box' }}</div>
+        <span class="badge accent" style="margin-top: 0.3rem">{{ rules.name }}</span>
       </div>
       <RouterLink to="/" class="button">‹ Back</RouterLink>
     </div>
@@ -111,9 +137,16 @@ function remove() {
       </label>
       <label class="row">
         <input type="checkbox" :checked="mon.pokerus" :disabled="!rules.pokerus" @change="tracker.updateMon(mon.id, { pokerus: ($event.target as HTMLInputElement).checked })" />
-        <span>Has (or had) Pokérus <span class="small muted">{{ rules.pokerus ? '— doubles battle EVs, even after it is cured' : '— not in this game' }}</span></span>
+        <span>Has (or had) Pokérus <span class="small muted">{{ rules.pokerus ? '— doubles battle EVs, even after it is cured' : `— not in ${rules.name}` }}</span></span>
       </label>
       <button class="chip" @click="toggleParty">{{ mon.inParty ? 'Move to box' : 'Add to party' }}</button>
+      <div class="row">
+        <select v-model="moveTarget" aria-label="Move to another game" class="grow">
+          <option value="" disabled>Move to another game…</option>
+          <option v-for="g in otherGames" :key="g.id" :value="g.id">{{ g.name }}</option>
+        </select>
+        <button class="chip" :disabled="!moveTarget" @click="move">Move</button>
+      </div>
     </div>
 
     <div class="card stack">

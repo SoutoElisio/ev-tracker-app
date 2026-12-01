@@ -94,6 +94,22 @@ export const useTracker = defineStore('tracker', () => {
     return true;
   }
 
+  /**
+   * Moves a Pokémon to another game, like a Pokémon HOME transfer. Past battles keep
+   * their own game's rules. Pokérus stays recorded (dormant where the game lacks it);
+   * a Macho Brace is unequipped where it doesn't exist. The selector follows the Pokémon.
+   * Returns false if the Pokémon doesn't exist or is already in that game.
+   */
+  function moveToGame(id: string, target: GameId): boolean {
+    const mon = getMon(id);
+    if (!mon || mon.game === target) return false;
+    const roomInParty = mons.value.filter((m) => m.game === target && m.inParty).length < PARTY_SIZE;
+    const heldItem = mon.heldItem === 'macho-brace' && !rulesById[target].machoBrace ? 'none' : mon.heldItem;
+    mons.value = mons.value.map((m) => (m.id === id ? { ...m, game: target, inParty: roomInParty, heldItem } : m));
+    game.value = target;
+    return true;
+  }
+
   function removeMon(id: string) {
     mons.value = mons.value.filter((m) => m.id !== id);
     events.value = events.value.flatMap((e): EvEvent[] => {
@@ -165,7 +181,7 @@ export const useTracker = defineStore('tracker', () => {
   return {
     game, mons, events, lastBattle,
     evState, evsOf, monsInGame, party, boxed, rules, getMon,
-    addMon, updateMon, setInParty, removeMon,
+    addMon, updateMon, setInParty, moveToGame, removeMon,
     logBattle, useItem, setEvs, undo, deleteEvent,
     exportJson, importJson, resetAll,
   };

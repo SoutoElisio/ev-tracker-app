@@ -86,6 +86,35 @@ describe('tracker store', () => {
     expect(useTracker().evsOf(a.id).hp).toBe(2);
   });
 
+  it('moving a Pokémon to another game works like a HOME transfer', () => {
+    const t = useTracker();
+    t.game = 'swsh';
+    const a = t.addMon({ speciesId: 'garchomp' });
+    t.updateMon(a.id, { heldItem: 'macho-brace', pokerus: true });
+    t.logBattle('lechonk', 1); // 1 HP x2 Macho Brace x2 Pokérus = 4
+    expect(t.evsOf(a.id).hp).toBe(4);
+
+    expect(t.moveToGame(a.id, 'sv')).toBe(true);
+    const moved = t.getMon(a.id)!;
+    expect(moved.game).toBe('sv');
+    expect(t.game).toBe('sv'); // the selector follows the Pokémon
+    expect(moved.heldItem).toBe('none'); // no Macho Brace in SV
+    expect(moved.pokerus).toBe(true); // kept, dormant in SV
+    expect(t.evsOf(a.id).hp).toBe(4); // past battles keep their game's rules
+    t.logBattle('lechonk', 1);
+    expect(t.evsOf(a.id).hp).toBe(5); // Pokérus has no effect in SV
+  });
+
+  it('a moved Pokémon goes to the box when the target party is full', () => {
+    const t = useTracker();
+    t.game = 'sv';
+    for (let i = 0; i < 6; i++) t.addMon({ speciesId: 'lechonk' });
+    t.game = 'swsh';
+    const a = t.addMon({ speciesId: 'garchomp' });
+    t.moveToGame(a.id, 'sv');
+    expect(t.getMon(a.id)!.inParty).toBe(false);
+  });
+
   it('rejects a file that is not a backup', () => {
     expect(() => useTracker().importJson('{"hello":1}')).toThrow(/not an EV Tracker backup/);
   });
