@@ -1,9 +1,9 @@
 # Handoff: EV Tracker
 
-Last updated: 2026-12-01 (session 1, MVP build).
+Last updated: 2026-12-01 (session 1, MVP build + PWA published).
 
 ## State
-The MVP works end to end in the browser and as an installable offline PWA. The Capacitor Android project is generated and syncs, but **no APK has been built yet**, because Android Studio and the JDK are not installed on this PC. The owner is new to mobile builds; `docs/ANDROID-GUIDE.md` is their step-by-step playbook.
+The MVP works end to end in the browser and as an installable offline PWA. **Live at https://soutoelisio.github.io/ev-tracker-app/** (repo `SoutoElisio/ev-tracker-app`, public, no license yet: all rights reserved until the owner decides). Every push to `main` runs the tests and redeploys. The owner installed it on their Android phone and confirmed it works offline. The Capacitor Android project is generated and syncs, but **no APK has been built yet**, because Android Studio and the JDK are not installed on this PC. The owner is new to mobile builds; `docs/ANDROID-GUIDE.md` is their step-by-step playbook.
 
 Stack: Vue 3, Vite 8, TypeScript 6 (pinned to 6 because `vue-tsc` needs the JS compiler API, which TS 7 drops), Pinia, vue-router (hash mode), zod, vite-plugin-pwa, Vitest, Capacitor 9.
 
@@ -23,7 +23,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - Feathers in BDSP, and which EV berries each game sells.
 
 ## Known gaps / next sessions (suggested order)
-1. **Owner: Part 2 of the guide** (publish to GitHub Pages, install on the phone), then **Part 3** (APK). The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
+1. **Owner: Part 3 of the guide** (Android Studio + APK). Part 2 is done. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
 2. Android launcher icon is still the Capacitor default: generate it from `public/icon.svg` with `@capacitor/assets`.
 3. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
 4. Confirm the unverified rules above and flip `verified` in `data/games.json`.
