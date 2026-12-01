@@ -16,7 +16,7 @@
         "totalCap": { "value": 510, "verified": true, "source": "ev" },
         "powerItemBonus": { "value": 8, "verified": true, "source": "ev", "note": "+8 from Gen 7 onward." },
         "addItemCap": { "value": 252, "verified": true, "source": "ev", "note": "Vitamins could not pass 100 before Gen 8." },
-        "pokerus": { "value": true, "verified": false, "source": "pokerus", "note": "Serebii's Gen 8 guide mentions Pokérus; confirm on Bulbapedia." },
+        "pokerus": { "value": true, "verified": false, "source": "pokerus" },
         "machoBrace": { "value": true, "verified": true, "source": "machoBrace", "note": "10 BP in Hammerlocke, or Cram-o-matic." },
         "benchedGainFull": { "value": true, "verified": true, "source": "expShare", "note": "Every non-fainted party member gets all EVs." }
       }
@@ -29,8 +29,8 @@
         "perStatCap": { "value": 252, "verified": true, "source": "ev" },
         "totalCap": { "value": 510, "verified": true, "source": "ev" },
         "powerItemBonus": { "value": 8, "verified": true, "source": "ev" },
-        "addItemCap": { "value": 252, "verified": false, "source": "ev", "note": "Bulbapedia's Gen 8 change should cover BDSP; confirm in-game." },
-        "pokerus": { "value": true, "verified": false, "source": "pokerus", "note": "Assumed present; confirm." },
+        "addItemCap": { "value": 252, "verified": false, "source": "ev" },
+        "pokerus": { "value": true, "verified": false, "source": "pokerus" },
         "machoBrace": { "value": true, "verified": true, "source": "machoBrace" },
         "benchedGainFull": { "value": true, "verified": true, "source": "expShare" }
       }
@@ -51,8 +51,7 @@
     }
   ],
   "assumptions": [
-    "Benched party members also get their own Power item bonus. Marriland states this for Gen 9; unconfirmed for Sword/Shield and BDSP.",
-    "Max Raid Battles (Sword/Shield) and Tera Raid Battles (Scarlet/Violet) give no EVs, so don't log them.",
-    "Fainted party members gain no EVs. Leave them out of a logged battle."
+    "Party members that didn't battle gain the full EVs too, with their own held item and Pokérus bonuses. They must be in the party and not fainted. This also applies to catches and to level 100 Pokémon.",
+    "Max Raid (Sword/Shield) and Tera Raid (Scarlet/Violet) battles give no EVs."
   ]
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { games, items, rulesById, species, speciesById } from '../src/data';
+import { games, gamesData, items, rulesById, species, speciesById, unverifiedRules } from '../src/data';
 import { GAME_IDS, STATS, spreadTotal } from '../src/rules/types';
 
 function loadBulbapedia() {
@@ -33,8 +33,18 @@ describe('games.json', () => {
     expect(rulesById.sv.pokerus).toBe(false);
     expect(rulesById.sv.machoBrace).toBe(false);
   });
+  it('rule sources are all listed', () => {
+    for (const g of games) for (const r of Object.values(g.rules)) expect(gamesData.sources[r.source]).toBeDefined();
+  });
   it('every rule cites a known source', () => {
     for (const g of games) for (const r of Object.values(g.rules)) expect(r.source).toMatch(/^(ev|expShare|machoBrace|mochi|pokerus)$/);
+  });
+});
+
+describe('unverifiedRules', () => {
+  it('gives bare "Game: Rule" lines', () => {
+    expect(unverifiedRules()).toContain('Sword / Shield: Pokérus');
+    for (const line of unverifiedRules()) expect(line).toMatch(/^[^:]+: [^—]+$/);
   });
 });
 

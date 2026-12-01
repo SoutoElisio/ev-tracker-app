@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia';
 import { speciesById } from '../../data';
 import { addEvs } from '../../rules/caps';
 import { koGain } from '../../rules/battle';
+import { planKos } from '../../rules/planner';
 import { STATS, STAT_LABELS, spreadTotal, type EvSpread } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import SpeciesPicker from '../components/SpeciesPicker.vue';
@@ -37,6 +38,18 @@ const preview = computed(() => {
     });
 });
 
+/** Planner: KOs of the chosen species each party member still needs to reach its target. */
+const plans = computed(() => {
+  const s = sp.value;
+  if (!s) return [];
+  return party.value
+    .filter((m) => spreadTotal(m.target) > 0)
+    .map((m) => {
+      const perKo = koGain(s.yield, m, rules.value);
+      return { id: m.id, name: m.nickname, perKo, ...planKos(tracker.evsOf(m.id), m.target, perKo) };
+    });
+});
+
 function log(id = speciesId.value, n = count.value) {
   if (!id || n < 1) return;
   const before = party.value.reduce((t, m) => t + spreadTotal(tracker.evsOf(m.id)), 0);
@@ -66,7 +79,7 @@ function log(id = speciesId.value, n = count.value) {
       <div class="card stack">
         <SpeciesPicker v-model="speciesId" :game="game" label="Defeated Pokémon" />
         <div class="row">
-          <span class="grow">How many KOs?</span>
+          <span class="grow">How many KOs or catches?</span>
           <button class="chip" @click="count = Math.max(1, count - 1)">−</button>
           <input v-model.number="count" type="number" min="1" max="99" style="width: 4.5rem; text-align: center" />
           <button class="chip" @click="count = count + 1">＋</button>
@@ -90,6 +103,27 @@ function log(id = speciesId.value, n = count.value) {
       <button class="primary block" :disabled="!sp || !selected.length" @click="log()">
         Log {{ count }}× {{ sp?.name ?? '…' }}
       </button>
+      <div class="card">
+        <h3>Planner</h3>
+        <p v-if="!sp" class="small muted">Pick a defeated Pokémon above to see how many KOs each party member still needs.</p>
+        <p v-else-if="!plans.length" class="small muted">Set a target spread on a party member to plan its training.</p>
+        <ul v-else class="list">
+          <li v-for="p in plans" :key="p.id">
+            <div class="row between">
+              <strong>{{ p.name }}</strong>
+              <span class="small muted">{{ yieldText(p.perKo) }} per KO</span>
+            </div>
+            <div v-for="row in p.perStat" :key="row.stat" class="row between small">
+              <span>{{ STAT_LABELS[row.stat] }}: {{ row.remaining }} to go</span><strong>{{ row.kos }} KOs</strong>
+            </div>
+            <p v-if="!p.perStat.length" class="small muted">{{ sp.name }} doesn't help any stat that's still short.</p>
+            <p v-if="p.overshoot.length" class="small" style="color: var(--danger); margin: 0">
+              Also adds EVs to {{ p.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, already at target.
+            </p>
+          </li>
+        </ul>
+      </div>
+
       <p class="small muted">Max Raid and Tera Raid battles give no EVs, so don't log those.</p>
     </template>
   </section>

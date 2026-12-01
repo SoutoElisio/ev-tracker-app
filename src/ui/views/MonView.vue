@@ -2,12 +2,10 @@
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { items, rulesById, speciesById } from '../../data';
-import { koGain } from '../../rules/battle';
-import { planKos, remaining } from '../../rules/planner';
-import { HELD_ITEMS, HELD_ITEM_LABELS, STAT_LABELS, spreadTotal, type EvSpread, type HeldItem } from '../../rules/types';
+import { remaining } from '../../rules/planner';
+import { HELD_ITEMS, HELD_ITEM_LABELS, spreadTotal, type EvSpread, type HeldItem } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import EvBars from '../components/EvBars.vue';
-import SpeciesPicker from '../components/SpeciesPicker.vue';
 import StatInputs from '../components/StatInputs.vue';
 import { TARGET_PRESETS } from '../presets';
 import { yieldText } from '../format';
@@ -34,15 +32,6 @@ const itemCount = ref(1);
 
 const rem = computed(() => (mon.value ? remaining(evs.value, mon.value.target) : null));
 const remTotal = computed(() => (rem.value ? spreadTotal(rem.value) : 0));
-
-// Planner: KOs of a chosen species with this Pokémon's current item and Pokérus.
-const planSpecies = ref<string | null>(null);
-const plan = computed(() => {
-  const s = planSpecies.value ? speciesById.get(planSpecies.value) : undefined;
-  if (!s || !mon.value) return null;
-  const perKo = koGain(s.yield, { heldItem: mon.value.heldItem, pokerus: mon.value.pokerus }, rules.value);
-  return { perKo, ...planKos(evs.value, mon.value.target, perKo) };
-});
 
 const editingTarget = ref(false);
 const targetDraft = ref<EvSpread>({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
@@ -106,7 +95,7 @@ function remove() {
         <button class="primary block" :disabled="spreadTotal(targetDraft) > rules.totalCap" @click="saveTarget">Save target ({{ spreadTotal(targetDraft) }}/{{ rules.totalCap }})</button>
       </div>
       <div v-if="editingEvs" class="stack">
-        <p class="small muted">Type the EVs the game shows. This is logged as a correction, so later battles build on it.</p>
+        <p class="small muted">Enter the known EV values for each stat. This is logged as a correction, so later battles build on it.</p>
         <StatInputs v-model="evsDraft" :max="rules.perStatCap" />
         <button class="primary block" @click="saveEvs">Save EVs</button>
       </div>
@@ -137,24 +126,6 @@ function remove() {
         <div class="row wrap">
           <button v-for="i in g.list" :key="i.id" class="chip" @click="use(i.id, i.name)">{{ i.name }}</button>
         </div>
-      </div>
-    </div>
-
-    <div class="card stack">
-      <h3>Planner</h3>
-      <p class="small muted">Pick a Pokémon to defeat and see how many KOs this one needs, with its current item and Pokérus.</p>
-      <SpeciesPicker v-model="planSpecies" :game="mon.game" label="Defeat" />
-      <div v-if="plan">
-        <p class="small">Each KO gives: <strong>{{ yieldText(plan.perKo) }}</strong></p>
-        <ul class="list">
-          <li v-for="p in plan.perStat" :key="p.stat" class="row between">
-            <span>{{ STAT_LABELS[p.stat] }}: {{ p.remaining }} to go</span><strong>{{ p.kos }} KOs</strong>
-          </li>
-        </ul>
-        <p v-if="!plan.perStat.length" class="small muted">This Pokémon doesn't help any stat that is still short.</p>
-        <p v-if="plan.overshoot.length" class="small" style="color: var(--danger)">
-          Also adds EVs to {{ plan.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, which are already at target.
-        </p>
       </div>
     </div>
 

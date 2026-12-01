@@ -25,6 +25,13 @@ const results = computed<Species[]>(() => {
     .slice(0, 40);
 });
 
+// Not v-model: on Android keyboards each word is an IME composition, and v-model
+// waits for it to end (space/Enter), so results never appeared while typing.
+function onInput(e: Event) {
+  query.value = (e.target as HTMLInputElement).value;
+  open.value = true;
+}
+
 function choose(s: Species) {
   model.value = s.id;
   query.value = '';
@@ -45,11 +52,14 @@ function choose(s: Species) {
       </div>
       <input
         v-else
-        v-model="query"
+        :value="query"
         type="search"
         placeholder="Name, dex number, or a stat (e.g. Spe)"
         autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
         @focus="open = true"
+        @input="onInput"
       />
     </label>
     <div v-if="open && results.length" class="picker-results">

@@ -61,7 +61,7 @@ function save() {
     <div class="card stack">
       <label class="row">
         <input v-model="showStart" type="checkbox" />
-        <span>It already has EVs (enter what the game shows)</span>
+        <span>It already has EVs (enter the known EV values for each stat)</span>
       </label>
       <StatInputs v-if="showStart" v-model="startEvs" :max="rules.perStatCap" />
     </div>

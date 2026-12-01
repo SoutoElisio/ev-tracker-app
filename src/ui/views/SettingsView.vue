@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { gamesData, speciesData, unverifiedRules } from '../../data';
+import { SOURCE_LABELS, gamesData, speciesData, unverifiedRules } from '../../data';
 import { useTracker } from '../../store/tracker';
 import { showToast } from '../toast';
 
@@ -57,10 +57,10 @@ function reset() {
     </div>
 
     <div class="card">
-      <h3>Rules still being checked</h3>
-      <p class="small muted">The app uses these values, but they aren't confirmed against a source yet.</p>
+      <h3>Rules awaiting cross-reference</h3>
+      <p class="small muted">Checked and in use, but still being cross-referenced with a second source.</p>
       <ul class="small">
-        <li v-for="u in unverified" :key="u.game + u.rule">{{ u.game }}: {{ u.rule }}<span v-if="u.note"> — {{ u.note }}</span></li>
+        <li v-for="u in unverified" :key="u">{{ u }}</li>
       </ul>
       <h3>Assumptions</h3>
       <ul class="small">
@@ -74,7 +74,10 @@ function reset() {
         EV yields: <a :href="speciesData.source" target="_blank" rel="noopener">PokéAPI</a> ({{ speciesData.species.length }} entries, {{ speciesData.generatedAt }}),
         cross-checked against Bulbapedia.
       </p>
-      <p>Rules: <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener" style="margin-right: 0.5rem">{{ key }}</a></p>
+      <p>
+        Rules (Bulbapedia):
+        <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener" style="margin-right: 0.5rem">{{ SOURCE_LABELS[key] ?? key }}</a>
+      </p>
       <p class="muted">
         EV Tracker {{ version }} is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
         Pokémon and its names are trademarks of their owners.

@@ -111,11 +111,29 @@ export function gameName(id: GameId): string {
   return rulesById[id].name;
 }
 
-/** Rule entries still marked unverified, for display in Settings and the HANDOFF. */
-export function unverifiedRules(): { game: string; rule: string; note?: string }[] {
+const RULE_LABELS: Record<keyof GameInfo['rules'], string> = {
+  perStatCap: 'Per-stat cap',
+  totalCap: 'Total cap',
+  powerItemBonus: 'Power item bonus',
+  addItemCap: 'Vitamin cap',
+  pokerus: 'Pokérus',
+  machoBrace: 'Macho Brace',
+  benchedGainFull: 'EVs for benched Pokémon',
+};
+
+export const SOURCE_LABELS: Record<string, string> = {
+  ev: 'Effort values',
+  expShare: 'Exp. Share',
+  machoBrace: 'Macho Brace',
+  mochi: 'Mochi',
+  pokerus: 'Pokérus',
+};
+
+/** Rules still awaiting cross-reference, as "Game: Rule" lines for Settings. */
+export function unverifiedRules(): string[] {
   return games.flatMap((g) =>
-    Object.entries(g.rules)
-      .filter(([, v]) => !v.verified)
-      .map(([k, v]) => ({ game: g.name, rule: k, note: v.note })),
+    (Object.keys(g.rules) as (keyof GameInfo['rules'])[])
+      .filter((k) => !g.rules[k].verified)
+      .map((k) => `${g.name}: ${RULE_LABELS[k]}`),
   );
 }

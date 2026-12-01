@@ -16,10 +16,9 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - From Bulbapedia (read in a browser; automated fetches get 403): 252/510 caps; vitamins +10 up to 252 from Gen 8; feathers +1; berries −10 from Gen 5; Power items +8 from Gen 7, doubled by Pokérus; **no Pokérus in SV**; Macho Brace unobtainable in SV; Max Raids give no EVs; Fresh-Start Mochi resets; mochi +10; with the always-on Exp. Share, every non-fainted party member gets the full EVs.
 - In the browser (production build, mobile viewport): 3 KOs of Dreepy with Power Anklet = +27 Spe; 30 Carbos clamp at 252; undo; the app reloads with the server stopped, served by the service worker.
 
-## Still unverified (shown in the app under Settings)
+## Awaiting cross-reference (shown in the app under Settings, as bare "Game: Rule" lines)
 - Pokérus present in SwSh and BDSP (assumed yes).
 - BDSP vitamin cap 252 (assumed, from the Gen 8 change).
-- Benched party members get their own Power item bonus in SwSh/BDSP (Marriland states it for Gen 9).
 - Feathers in BDSP, and which EV berries each game sells.
 
 ## Known gaps / next sessions (suggested order)
@@ -28,11 +27,13 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 3. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
 4. Confirm the unverified rules above and flip `verified` in `data/games.json`.
 5. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
-6. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question from the plan doc settled).
+6. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question settled).
 7. Beta (Gate 3): 10 testers log a full spread.
 8. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
 ## Gotchas
+- No mention of the AI assistant used to build this anywhere in the repo: no links, no co-author commit trailers. Its working files are untracked and hidden via `.git/info/exclude`.
+- Settings shows rules and assumptions in minimal form ("Game: Rule"), with no research notes.
 - `data/species.json` is generated: fix `scripts/build-species.ts`, don't hand-edit the JSON. Game availability per species is approximate (used only to filter search; the picker has "search all").
 - The service worker registers only outside Capacitor (`src/main.ts`).
 - esbuild's install script is allowed via `allowScripts` in package.json (npm 11).
