@@ -31,7 +31,11 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 7. Beta (Gate 3): 10 testers log a full spread.
 8. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
+## Game model
+Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page shows that game as a badge, selects it in the header when opened, and returns to the party if the header changes. "Move to another game" works like a HOME transfer: Pokérus stays recorded (dormant where the game lacks it), a Macho Brace is unequipped where it doesn't exist, and past battles keep their original game's rules. The Planner lives on the Log battle tab.
+
 ## Gotchas
+- Species search reads the input on every keystroke (`@input`), not `v-model`: Android keyboards hold words in IME composition, which `v-model` waits out.
 - No mention of the AI assistant used to build this anywhere in the repo: no links, no co-author commit trailers. Its working files are untracked and hidden via `.git/info/exclude`.
 - Settings shows rules and assumptions in minimal form ("Game: Rule"), with no research notes.
 - `data/species.json` is generated: fix `scripts/build-species.ts`, don't hand-edit the JSON. Game availability per species is approximate (used only to filter search; the picker has "search all").
