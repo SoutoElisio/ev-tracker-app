@@ -1,0 +1,38 @@
+# Handoff: EV Tracker
+
+Last updated: 2026-12-01 (session 1, MVP build).
+
+## State
+The MVP works end to end in the browser and as an installable offline PWA. The Capacitor Android project is generated and syncs, but **no APK has been built yet**, because Android Studio and the JDK are not installed on this PC. The owner is new to mobile builds; `docs/ANDROID-GUIDE.md` is their step-by-step playbook.
+
+Stack: Vue 3, Vite 8, TypeScript 6 (pinned to 6 because `vue-tsc` needs the JS compiler API, which TS 7 drops), Pinia, vue-router (hash mode), zod, vite-plugin-pwa, Vitest, Capacitor 9.
+
+## Design in one paragraph
+State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `replay()` in `src/rules/engine.ts` folds the log through pure rule functions. Each battle event snapshots the yield and every member's held item and Pokérus at the time, so editing a Pokémon later never rewrites history. Undo means dropping the last event. Game rules come from `data/games.json` (each with a source and `verified` flag); the engine never hardcodes them.
+
+## Verified this session (Gate 1 and Gate 2 of the plan doc)
+- **Gate 1, data:** all 994 species/forms in `data/species.json` (PokéAPI) match Bulbapedia's Gen IX yield list, pinned in `tests/fixtures/bulbapedia-yields.txt`. Bulbapedia's Gen VIII list matches Gen IX for every SwSh/BDSP species; the only differences are #899–904, which come from Legends: Arceus.
+- **Gate 2, rules:** 42 tests: caps in stat order, Power item +8, Pokérus ×2, Macho Brace ×2 (Gen 8 only), KO-by-KO capping, items, undo, store persistence and backup.
+- From Bulbapedia (read in a browser; automated fetches get 403): 252/510 caps; vitamins +10 up to 252 from Gen 8; feathers +1; berries −10 from Gen 5; Power items +8 from Gen 7, doubled by Pokérus; **no Pokérus in SV**; Macho Brace unobtainable in SV; Max Raids give no EVs; Fresh-Start Mochi resets; mochi +10; with the always-on Exp. Share, every non-fainted party member gets the full EVs.
+- In the browser (production build, mobile viewport): 3 KOs of Dreepy with Power Anklet = +27 Spe; 30 Carbos clamp at 252; undo; the app reloads with the server stopped, served by the service worker.
+
+## Still unverified (shown in the app under Settings)
+- Pokérus present in SwSh and BDSP (assumed yes).
+- BDSP vitamin cap 252 (assumed, from the Gen 8 change).
+- Benched party members get their own Power item bonus in SwSh/BDSP (Marriland states it for Gen 9).
+- Feathers in BDSP, and which EV berries each game sells.
+
+## Known gaps / next sessions (suggested order)
+1. **Owner: Part 2 of the guide** (publish to GitHub Pages, install on the phone), then **Part 3** (APK). The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
+2. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
+3. Confirm the unverified rules above and flip `verified` in `data/games.json`.
+4. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
+5. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question from the plan doc settled).
+6. Beta (Gate 3): 10 testers log a full spread.
+7. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
+
+## Gotchas
+- `data/species.json` is generated: fix `scripts/build-species.ts`, don't hand-edit the JSON. Game availability per species is approximate (used only to filter search; the picker has "search all").
+- The service worker registers only outside Capacitor (`src/main.ts`).
+- esbuild's install script is allowed via `allowScripts` in package.json (npm 11).
+- Git identity is set locally in this repo only.

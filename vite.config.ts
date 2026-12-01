@@ -12,6 +12,8 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered by hand in src/main.ts so the Android app (Capacitor) skips it.
+      injectRegister: null,
       includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'EV Tracker',
