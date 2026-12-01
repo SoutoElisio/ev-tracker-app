@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+.env
+*.log
+
+# Android build outputs (the android/ project itself is committed)
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.idea/
+android/app/src/main/assets/public/
