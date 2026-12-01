@@ -1,0 +1,86 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { gamesData, speciesData, unverifiedRules } from '../../data';
+import { useTracker } from '../../store/tracker';
+import { showToast } from '../toast';
+
+const tracker = useTracker();
+const unverified = unverifiedRules();
+const importText = ref('');
+const version = __APP_VERSION__;
+
+function download() {
+  const blob = new Blob([tracker.exportJson()], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ev-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+async function copy() {
+  await navigator.clipboard.writeText(tracker.exportJson());
+  showToast({ text: 'Backup copied to the clipboard.' });
+}
+async function importFile(ev: Event) {
+  const file = (ev.target as HTMLInputElement).files?.[0];
+  if (file) doImport(await file.text());
+}
+function doImport(text: string) {
+  if (!confirm('Replace everything in the app with this backup?')) return;
+  try {
+    tracker.importJson(text);
+    importText.value = '';
+    showToast({ text: 'Backup restored.' });
+  } catch (e) {
+    showToast({ text: (e as Error).message }, 6000);
+  }
+}
+function reset() {
+  if (confirm('Delete all Pokémon and history? This cannot be undone. Export a backup first if unsure.')) tracker.resetAll();
+}
+</script>
+
+<template>
+  <section class="stack">
+    <h2>Settings</h2>
+
+    <div class="card stack">
+      <h3>Backup</h3>
+      <p class="small muted">Your data lives only on this device. Export a backup before clearing browser data or switching phones.</p>
+      <div class="row wrap">
+        <button class="primary" @click="download">Download backup</button>
+        <button @click="copy">Copy backup</button>
+      </div>
+      <label class="field"><span>Restore from a file</span><input type="file" accept="application/json,.json" @change="importFile" /></label>
+      <label class="field"><span>…or paste a backup</span><textarea v-model="importText" rows="3" /></label>
+      <button :disabled="!importText" @click="doImport(importText)">Restore pasted backup</button>
+    </div>
+
+    <div class="card">
+      <h3>Rules still being checked</h3>
+      <p class="small muted">The app uses these values, but they aren't confirmed against a source yet.</p>
+      <ul class="small">
+        <li v-for="u in unverified" :key="u.game + u.rule">{{ u.game }}: {{ u.rule }}<span v-if="u.note"> — {{ u.note }}</span></li>
+      </ul>
+      <h3>Assumptions</h3>
+      <ul class="small">
+        <li v-for="a in gamesData.assumptions" :key="a">{{ a }}</li>
+      </ul>
+    </div>
+
+    <div class="card small">
+      <h3>Sources</h3>
+      <p>
+        EV yields: <a :href="speciesData.source" target="_blank" rel="noopener">PokéAPI</a> ({{ speciesData.species.length }} entries, {{ speciesData.generatedAt }}),
+        cross-checked against Bulbapedia.
+      </p>
+      <p>Rules: <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener" style="margin-right: 0.5rem">{{ key }}</a></p>
+      <p class="muted">
+        EV Tracker {{ version }} is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
+        Pokémon and its names are trademarks of their owners.
+      </p>
+    </div>
+
+    <button class="danger block" @click="reset">Delete all data</button>
+  </section>
+</template>
