@@ -67,3 +67,16 @@ export function overshootAfter(before: EvSpread, after: EvSpread, target: EvSpre
     return after[s] > before[s] && by > 0 ? [{ stat: s, by }] : [];
   });
 }
+
+export type StatStatus = 'none' | 'short' | 'done' | 'over';
+
+/**
+ * Where a stat stands against its target. When the Pokémon has any target, an
+ * untargeted stat (target 0) holding EVs counts as over: those EVs are wasted.
+ */
+export function statStatus(current: number, target: number, hasTarget: boolean): StatStatus {
+  if (!hasTarget) return 'none';
+  if (current > target) return 'over';
+  if (target > 0 && current === target) return 'done';
+  return target > 0 ? 'short' : 'none';
+}

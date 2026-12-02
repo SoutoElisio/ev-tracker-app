@@ -8,6 +8,7 @@
   --accent-text: #ffffff;
   --danger: #c62828;
   --ok: #2e7d32;
+  --warn: #b45309;
   --track: #e8ebef;
   --stat-hp: #e5484d;
   --stat-atk: #f76b15;
@@ -31,6 +32,15 @@
     --border: #30363d;
     --track: #262c34;
     --accent: #4493f8;
+    --ok: #3fb950;
+    --warn: #f0a33b;
+    /* Stat colors muted for dark backgrounds: same hues, less saturation, still >= 3:1 against the track. */
+    --stat-hp: #d9686c;
+    --stat-atk: #d98654;
+    --stat-def: #c9ad55;
+    --stat-spa: #7b8fd6;
+    --stat-spd: #5aa77f;
+    --stat-spe: #c76aa2;
   }
 }
 
@@ -102,12 +112,15 @@ label.field > span { display: block; font-size: 0.85rem; color: var(--muted); ma
 .statgrid label span { font-size: 0.8rem; }
 
 .bars { display: grid; gap: 0.35rem; }
-.bar { display: grid; grid-template-columns: 2.6rem 1fr 4.8rem; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.bar { display: grid; grid-template-columns: 2.6rem 1fr 2.1rem 2.9rem; align-items: center; column-gap: 0.5rem; font-size: 0.85rem; }
 .bar .track { position: relative; height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
 .bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; }
 .bar .target { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); opacity: 0.6; }
 .bar .num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar .tgt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar.total { color: var(--muted); margin-top: 0.15rem; }
 .bar.done .num { color: var(--ok); font-weight: 600; }
+.bar.over .num { color: var(--warn); font-weight: 700; }
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
@@ -132,3 +145,12 @@ label.field > span { display: block; font-size: 0.85rem; color: var(--muted); ma
 }
 .warn-box strong { color: var(--danger); }
 .breakdown { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.82rem; }
+
+.warn-box.warn-amber { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.warn-box.warn-amber strong { color: var(--warn); }
+.icon-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; margin: -0.75rem 0 0 -0.6rem; border-radius: 999px;
+  color: var(--text); text-decoration: none;
+}
+.icon-button:active { background: var(--track); }

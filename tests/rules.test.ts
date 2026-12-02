@@ -3,7 +3,7 @@ import { addEvs, subtractEvs } from '../src/rules/caps';
 import { koBreakdown, koGain } from '../src/rules/battle';
 import { applyItem } from '../src/rules/items';
 import { applyEvent, replay } from '../src/rules/engine';
-import { overshootAfter, planKos, remaining } from '../src/rules/planner';
+import { overshootAfter, planKos, remaining, statStatus } from '../src/rules/planner';
 import type { BattleEvent, EvEvent, HeldItem, ItemEvent } from '../src/rules/types';
 import { RULES, SV, SWSH, spread } from './helpers';
 
@@ -156,6 +156,19 @@ describe('engine', () => {
     const copy = structuredClone(s0);
     applyEvent(s0, battle({}), RULES);
     expect(s0).toEqual(copy);
+  });
+});
+
+describe('statStatus', () => {
+  it.each([
+    { cur: 20, tgt: 4, has: true, want: 'over' },
+    { cur: 20, tgt: 0, has: true, want: 'over' },
+    { cur: 4, tgt: 4, has: true, want: 'done' },
+    { cur: 2, tgt: 4, has: true, want: 'short' },
+    { cur: 0, tgt: 0, has: true, want: 'none' },
+    { cur: 20, tgt: 0, has: false, want: 'none' },
+  ])('$cur / $tgt (has target: $has) is $want', ({ cur, tgt, has, want }) => {
+    expect(statStatus(cur, tgt, has)).toBe(want);
   });
 });
 

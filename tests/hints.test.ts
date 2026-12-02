@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { finishHint } from '../src/ui/hints';
+import { finishHint, fixOvershootHint } from '../src/ui/hints';
 
 describe('finishHint', () => {
   it('combines a vitamin and feathers', () => {
@@ -13,5 +13,20 @@ describe('finishHint', () => {
   });
   it('says so when the game has no +1 item (BDSP)', () => {
     expect(finishHint(3, 'hp', 'bdsp')).toMatch(/no \+1 HP item/);
+  });
+});
+
+describe('fixOvershootHint', () => {
+  it('20 HP with target 4: two berries to 0, then 4 feathers', () => {
+    expect(fixOvershootHint(20, 4, 'hp', 'swsh')).toBe('2× Pomeg Berry, then 4× Health Feather');
+  });
+  it('untargeted stat: berries only', () => {
+    expect(fixOvershootHint(20, 0, 'atk', 'sv')).toBe('2× Kelpsy Berry');
+  });
+  it('lands exactly on target', () => {
+    expect(fixOvershootHint(30, 10, 'spe', 'sv')).toBe('2× Tamato Berry');
+  });
+  it('nothing to fix at or under target', () => {
+    expect(fixOvershootHint(4, 4, 'hp', 'sv')).toBe('');
   });
 });

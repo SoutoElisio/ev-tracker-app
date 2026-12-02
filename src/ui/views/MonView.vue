@@ -3,12 +3,13 @@ import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { games, items, rulesById, speciesById } from '../../data';
 import { remaining } from '../../rules/planner';
-import { HELD_ITEMS, HELD_ITEM_LABELS, spreadTotal, type EvSpread, type GameId, type HeldItem } from '../../rules/types';
+import { HELD_ITEMS, HELD_ITEM_LABELS, STATS, STAT_LABELS, spreadTotal, type EvSpread, type GameId, type HeldItem } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import EvBars from '../components/EvBars.vue';
 import StatInputs from '../components/StatInputs.vue';
 import { TARGET_PRESETS } from '../presets';
 import { yieldText } from '../format';
+import { fixOvershootHint } from '../hints';
 import { showToast } from '../toast';
 
 const props = defineProps<{ id: string }>();
@@ -55,6 +56,17 @@ const groups = computed(() =>
 const groupLabel = { vitamin: 'Vitamins (+10)', feather: 'Feathers (+1)', mochi: 'Mochi', berry: 'EV-lowering berries (−10)' };
 const itemCount = ref(1);
 
+const overRows = computed(() => {
+  const m = mon.value;
+  if (!m || spreadTotal(m.target) === 0) return [];
+  return STATS.filter((s) => evs.value[s] > m.target[s]).map((s) => ({
+    stat: s,
+    cur: evs.value[s],
+    tgt: m.target[s],
+    hint: fixOvershootHint(evs.value[s], m.target[s], s, m.game),
+  }));
+});
+
 const rem = computed(() => (mon.value ? remaining(evs.value, mon.value.target) : null));
 const remTotal = computed(() => (rem.value ? spreadTotal(rem.value) : 0));
 
@@ -96,17 +108,25 @@ function remove() {
 
 <template>
   <section v-if="mon && sp" class="stack">
-    <div class="row between">
-      <div>
+    <div class="row" style="align-items: flex-start">
+      <RouterLink to="/" class="icon-button" aria-label="Back to party">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </RouterLink>
+      <div class="grow">
         <h2>{{ mon.nickname }}</h2>
         <div class="small muted">{{ sp.name }} · #{{ sp.dex }} · {{ mon.inParty ? 'In party' : 'In box' }}</div>
         <span class="badge accent" style="margin-top: 0.3rem">{{ rules.name }}</span>
       </div>
-      <RouterLink to="/" class="button">‹ Back</RouterLink>
     </div>
 
     <div class="card stack">
       <EvBars :evs="evs" :target="mon.target" :per-stat-cap="rules.perStatCap" :total-cap="rules.totalCap" />
+      <div v-if="overRows.length" class="warn-box warn-amber">
+        <strong>Over target</strong> (wasted EVs). To fix:
+        <ul style="margin: 0.25rem 0 0; padding-left: 1.1rem">
+          <li v-for="o in overRows" :key="o.stat">{{ STAT_LABELS[o.stat] }} {{ o.cur }} → {{ o.tgt }}: {{ o.hint }}</li>
+        </ul>
+      </div>
       <p v-if="rem && remTotal > 0" class="small muted">Still needed: {{ yieldText(rem) }}</p>
       <p v-else-if="spreadTotal(mon.target) > 0" class="small" style="color: var(--ok)"><strong>Target reached.</strong></p>
       <div class="row wrap">

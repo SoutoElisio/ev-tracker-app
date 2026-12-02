@@ -18,3 +18,18 @@ export function finishHint(leftover: number, stat: Stat, game: GameId): string {
   }
   return [tens ? `${tens}× ${plusTen!.name}` : '', ones ? `${ones}× ${plusOne!.name}` : ''].filter(Boolean).join(' + ');
 }
+
+/**
+ * How to bring an overshot stat back to its target: enough EV-lowering berries to
+ * get at or under it, then +10/+1 items for any shortfall. '' if the stat isn't over.
+ */
+export function fixOvershootHint(current: number, target: number, stat: Stat, game: GameId): string {
+  if (current <= target) return '';
+  const berry = items.find((i) => i.games.includes(game) && i.effect.kind === 'reduce' && i.effect.stat === stat);
+  if (!berry || berry.effect.kind !== 'reduce') return `no EV-lowering ${STAT_LABELS[stat]} berry in this game`;
+  const step = berry.effect.amount;
+  const count = Math.ceil((current - target) / step);
+  const after = Math.max(0, current - count * step);
+  const topUp = finishHint(target - after, stat, game);
+  return `${count}× ${berry.name}${topUp ? `, then ${topUp}` : ''}`;
+}
