@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { addEvs, subtractEvs } from '../src/rules/caps';
-import { koGain } from '../src/rules/battle';
+import { koBreakdown, koGain } from '../src/rules/battle';
 import { applyItem } from '../src/rules/items';
 import { applyEvent, replay } from '../src/rules/engine';
-import { planKos, remaining } from '../src/rules/planner';
+import { overshootAfter, planKos, remaining } from '../src/rules/planner';
 import type { BattleEvent, EvEvent, HeldItem, ItemEvent } from '../src/rules/types';
 import { RULES, SV, SWSH, spread } from './helpers';
 
@@ -37,6 +37,23 @@ describe('koGain', () => {
   ];
   it.each(cases)('$name', ({ game, item, pokerus, want }) => {
     expect(koGain(caterpie, { heldItem: item, pokerus }, game)).toEqual(spread(want));
+  });
+});
+
+describe('koBreakdown', () => {
+  it('shows each step: (3 + 8) x 2 Pokérus = 22 for Nidoqueen with Power Weight in SwSh', () => {
+    expect(koBreakdown(spread({ hp: 3 }), { heldItem: 'power-weight', pokerus: true }, SWSH)).toEqual([
+      { stat: 'hp', base: 3, power: 8, machoBrace: false, pokerus: true, total: 22 },
+    ]);
+  });
+  it('a Power item on another stat adds its own line', () => {
+    expect(koBreakdown(spread({ hp: 3 }), { heldItem: 'power-anklet', pokerus: false }, SV).map((s) => [s.stat, s.total])).toEqual([
+      ['hp', 3],
+      ['spe', 8],
+    ]);
+  });
+  it('drops Pokérus where the game lacks it', () => {
+    expect(koBreakdown(spread({ hp: 3 }), { heldItem: 'none', pokerus: true }, SV)[0]).toMatchObject({ pokerus: false, total: 3 });
   });
 });
 
@@ -146,9 +163,34 @@ describe('planner', () => {
   it('remaining never negative', () => {
     expect(remaining(spread({ atk: 260 }), spread({ atk: 252, spe: 252 }))).toEqual(spread({ spe: 252 }));
   });
-  it('KOs needed and overshoot', () => {
+  it('KOs needed; a 252 target never overshoots (the cap absorbs it)', () => {
     const plan = planKos(spread({ spe: 100 }), spread({ spe: 252 }), spread({ spe: 9, hp: 1 }));
-    expect(plan.perStat).toEqual([{ stat: 'spe', remaining: 152, kos: 17 }]);
+    expect(plan.perStat).toEqual([{ stat: 'spe', remaining: 152, perKo: 9, kos: 17, safeKos: 16, leftover: 8, overshootBy: 0 }]);
     expect(plan.overshoot).toEqual(['hp']);
+  });
+
+  it('custom target: 128 HP from Nidoqueen (+3 HP) overshoots by 1', () => {
+    const plan = planKos(spread({}), spread({ hp: 128 }), spread({ hp: 3 }));
+    expect(plan.perStat[0]).toMatchObject({ kos: 43, safeKos: 42, leftover: 2, overshootBy: 1 });
+  });
+
+  it('next KO overshoots when the remaining EVs are smaller than the yield', () => {
+    const plan = planKos(spread({ hp: 126 }), spread({ hp: 128 }), spread({ hp: 3 }));
+    expect(plan.perStat[0]).toMatchObject({ remaining: 2, kos: 1, safeKos: 0, leftover: 2, overshootBy: 1 });
+  });
+
+  it('exact fit has no overshoot', () => {
+    expect(planKos(spread({}), spread({ hp: 126 }), spread({ hp: 3 })).perStat[0]).toMatchObject({ kos: 42, overshootBy: 0, leftover: 0 });
+  });
+
+  it('a stat already at the cap is not reported as wasted', () => {
+    expect(planKos(spread({ hp: 252 }), spread({ hp: 252, spe: 100 }), spread({ hp: 1, spe: 1 })).overshoot).toEqual([]);
+  });
+
+  it('overshootAfter reports EVs past target, ignoring cap-absorbed gains and untargeted members', () => {
+    const target = spread({ hp: 128, spe: 252 });
+    expect(overshootAfter(spread({ hp: 126, spe: 250 }), spread({ hp: 129, spe: 252 }), target)).toEqual([{ stat: 'hp', by: 1 }]);
+    expect(overshootAfter(spread({}), spread({ atk: 3 }), target)).toEqual([{ stat: 'atk', by: 3 }]);
+    expect(overshootAfter(spread({}), spread({ atk: 3 }), spread({}))).toEqual([]);
   });
 });

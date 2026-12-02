@@ -1,4 +1,4 @@
-import { STATS, type EvSpread, type Stat } from './types';
+import { STATS, spreadTotal, type EvSpread, type Stat } from './types';
 
 /** EVs still missing per stat to reach the target (never negative). */
 export function remaining(current: EvSpread, target: EvSpread): EvSpread {
@@ -7,22 +7,63 @@ export function remaining(current: EvSpread, target: EvSpread): EvSpread {
   return out;
 }
 
+export interface StatPlan {
+  stat: Stat;
+  remaining: number;
+  perKo: number;
+  /** KOs needed to reach the target (the last one may overshoot). */
+  kos: number;
+  /** KOs that stay at or under the target. */
+  safeKos: number;
+  /** EVs still missing after `safeKos` KOs; finish these with +1 items. */
+  leftover: number;
+  /** EVs past the target if all `kos` are taken (0 when the per-stat cap absorbs it). */
+  overshootBy: number;
+}
+
 export interface KoPlan {
-  /** KOs needed for each stat this species trains and that is still short of target. */
-  perStat: { stat: Stat; remaining: number; kos: number }[];
-  /** Stats this species would push past their target (wasted EVs). */
+  /** Stats this species trains that are still short of target. */
+  perStat: StatPlan[];
+  /** Stats this species would push past their target (wasted EVs); stats already at the cap are left out. */
   overshoot: Stat[];
 }
 
-/** How many KOs of a species (at the given per-KO gain) each stat still needs. */
-export function planKos(current: EvSpread, target: EvSpread, perKo: EvSpread): KoPlan {
+/** How many KOs of a species (at the given per-KO gain) each stat still needs, and where it would overshoot. */
+export function planKos(current: EvSpread, target: EvSpread, perKo: EvSpread, perStatCap = 252): KoPlan {
   const rem = remaining(current, target);
-  const perStat: KoPlan['perStat'] = [];
+  const perStat: StatPlan[] = [];
   const overshoot: Stat[] = [];
   for (const s of STATS) {
-    if (perKo[s] <= 0) continue;
-    if (rem[s] > 0) perStat.push({ stat: s, remaining: rem[s], kos: Math.ceil(rem[s] / perKo[s]) });
-    else overshoot.push(s);
+    const gain = perKo[s];
+    if (gain <= 0) continue;
+    if (rem[s] > 0) {
+      const kos = Math.ceil(rem[s] / gain);
+      const safeKos = Math.floor(rem[s] / gain);
+      const reached = Math.min(current[s] + kos * gain, perStatCap);
+      perStat.push({
+        stat: s,
+        remaining: rem[s],
+        perKo: gain,
+        kos,
+        safeKos,
+        leftover: rem[s] - safeKos * gain,
+        overshootBy: Math.max(0, reached - target[s]),
+      });
+    } else if (current[s] < perStatCap) {
+      overshoot.push(s);
+    }
   }
   return { perStat, overshoot };
+}
+
+/**
+ * Stats a logged battle pushes past the member's target, and by how much.
+ * Only for members that have a target; gains the per-stat cap absorbed are not counted.
+ */
+export function overshootAfter(before: EvSpread, after: EvSpread, target: EvSpread): { stat: Stat; by: number }[] {
+  if (spreadTotal(target) === 0) return [];
+  return STATS.flatMap((s) => {
+    const by = after[s] - Math.max(target[s], before[s]);
+    return after[s] > before[s] && by > 0 ? [{ stat: s, by }] : [];
+  });
 }

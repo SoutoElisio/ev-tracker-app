@@ -3,12 +3,13 @@ import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { speciesById } from '../../data';
 import { addEvs } from '../../rules/caps';
-import { koGain } from '../../rules/battle';
-import { planKos } from '../../rules/planner';
+import { koBreakdown, koGain } from '../../rules/battle';
+import { overshootAfter, planKos } from '../../rules/planner';
 import { STATS, STAT_LABELS, spreadTotal, type EvSpread } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import SpeciesPicker from '../components/SpeciesPicker.vue';
-import { yieldText } from '../format';
+import { breakdownText, yieldText } from '../format';
+import { finishHint } from '../hints';
 import { showToast } from '../toast';
 
 const tracker = useTracker();
@@ -34,11 +35,16 @@ const preview = computed(() => {
       const before = after;
       for (let i = 0; i < count.value; i++) after = addEvs(after, perKo, rules.value);
       const delta = STATS.filter((k) => after[k] !== before[k]).map((k) => `+${after[k] - before[k]} ${STAT_LABELS[k]}`);
-      return { id: m.id, name: m.nickname, delta: delta.join(', ') || 'nothing (capped)' };
+      const over = overshootAfter(before, after, m.target);
+      return { id: m.id, name: m.nickname, delta: delta.join(', ') || 'nothing (capped)', over };
     });
 });
 
 /** Planner: KOs of the chosen species each party member still needs to reach its target. */
+const overshootWarnings = computed(() =>
+  preview.value.flatMap((p) => p.over.map((o) => `${p.name}: ${STAT_LABELS[o.stat]} +${o.by} past target`)),
+);
+
 const plans = computed(() => {
   const s = sp.value;
   if (!s) return [];
@@ -46,7 +52,12 @@ const plans = computed(() => {
     .filter((m) => spreadTotal(m.target) > 0)
     .map((m) => {
       const perKo = koGain(s.yield, m, rules.value);
-      return { id: m.id, name: m.nickname, perKo, ...planKos(tracker.evsOf(m.id), m.target, perKo) };
+      return {
+        id: m.id,
+        name: m.nickname,
+        steps: koBreakdown(s.yield, m, rules.value).map((st) => ({ stat: st.stat, text: breakdownText(st, m.heldItem) })),
+        ...planKos(tracker.evsOf(m.id), m.target, perKo, rules.value.perStatCap),
+      };
     });
 });
 
@@ -87,6 +98,37 @@ function log(id = speciesId.value, n = count.value) {
       </div>
 
       <div class="card">
+        <h3>Planner</h3>
+        <p v-if="!sp" class="small muted">Pick a defeated Pokémon above to see how many KOs each party member still needs.</p>
+        <p v-else-if="!plans.length" class="small muted">Set a target spread on a party member to plan its training.</p>
+        <ul v-else class="list">
+          <li v-for="p in plans" :key="p.id">
+            <strong>{{ p.name }}</strong>
+            <div v-for="st in p.steps" :key="st.stat" class="breakdown">Per KO, {{ STAT_LABELS[st.stat] }}: {{ st.text }}</div>
+            <template v-for="row in p.perStat" :key="row.stat">
+              <div class="row between small" style="margin-top: 0.25rem">
+                <span>{{ STAT_LABELS[row.stat] }}: {{ row.remaining }} to go</span><strong>{{ row.kos }} KO{{ row.kos === 1 ? '' : 's' }}</strong>
+              </div>
+              <div v-if="row.overshootBy > 0" class="warn-box" role="alert">
+                <template v-if="row.safeKos === 0">
+                  <strong>⚠ The next KO overshoots {{ STAT_LABELS[row.stat] }} by {{ row.overshootBy }}.</strong>
+                  Only {{ row.remaining }} left, and each KO gives {{ row.perKo }}. Stop defeating {{ sp.name }}; finish with {{ finishHint(row.leftover, row.stat, game) }}.
+                </template>
+                <template v-else>
+                  <strong>⚠ {{ row.kos }} KOs overshoot {{ STAT_LABELS[row.stat] }} by {{ row.overshootBy }}.</strong>
+                  Stop after {{ row.safeKos }} KO{{ row.safeKos === 1 ? '' : 's' }}, then finish the last {{ row.leftover }} with {{ finishHint(row.leftover, row.stat, game) }}.
+                </template>
+              </div>
+            </template>
+            <p v-if="!p.perStat.length" class="small muted" style="margin: 0.25rem 0 0">{{ sp.name }} doesn't help any stat that's still short.</p>
+            <div v-if="p.overshoot.length" class="warn-box">
+              <strong>⚠ Wasted EVs:</strong> each KO also adds {{ p.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, already at target.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
         <h3>Who gains EVs</h3>
         <p class="small muted">Every party member that hasn't fainted. Untick fainted ones.</p>
         <ul class="list">
@@ -96,34 +138,22 @@ function log(id = speciesId.value, n = count.value) {
               <span class="grow">{{ m.nickname }}</span>
               <span class="small muted">{{ preview.find((p) => p.id === m.id)?.delta }}</span>
             </label>
+            <div v-for="o in preview.find((p) => p.id === m.id)?.over ?? []" :key="o.stat" class="small" style="color: var(--danger)">
+              ⚠ Goes {{ o.by }} {{ STAT_LABELS[o.stat] }} past its target
+            </div>
           </li>
         </ul>
       </div>
 
+      <div v-if="overshootWarnings.length" class="warn-box" role="alert">
+        <strong>⚠ This goes past a target.</strong> Undoing it in the game costs EV-lowering berries.
+        <ul style="margin: 0.3rem 0 0; padding-left: 1.1rem">
+          <li v-for="w in overshootWarnings" :key="w">{{ w }}</li>
+        </ul>
+      </div>
       <button class="primary block" :disabled="!sp || !selected.length" @click="log()">
         Log {{ count }}× {{ sp?.name ?? '…' }}
       </button>
-      <div class="card">
-        <h3>Planner</h3>
-        <p v-if="!sp" class="small muted">Pick a defeated Pokémon above to see how many KOs each party member still needs.</p>
-        <p v-else-if="!plans.length" class="small muted">Set a target spread on a party member to plan its training.</p>
-        <ul v-else class="list">
-          <li v-for="p in plans" :key="p.id">
-            <div class="row between">
-              <strong>{{ p.name }}</strong>
-              <span class="small muted">{{ yieldText(p.perKo) }} per KO</span>
-            </div>
-            <div v-for="row in p.perStat" :key="row.stat" class="row between small">
-              <span>{{ STAT_LABELS[row.stat] }}: {{ row.remaining }} to go</span><strong>{{ row.kos }} KOs</strong>
-            </div>
-            <p v-if="!p.perStat.length" class="small muted">{{ sp.name }} doesn't help any stat that's still short.</p>
-            <p v-if="p.overshoot.length" class="small" style="color: var(--danger); margin: 0">
-              Also adds EVs to {{ p.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, already at target.
-            </p>
-          </li>
-        </ul>
-      </div>
-
       <p class="small muted">Max Raid and Tera Raid battles give no EVs, so don't log those.</p>
     </template>
   </section>
