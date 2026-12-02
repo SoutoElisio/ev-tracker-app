@@ -32,7 +32,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 8. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
 ## Game model
-Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page shows that game as a badge, selects it in the header when opened, and returns to the party if the header changes. "Move to another game" works like a HOME transfer: Pokérus stays recorded (dormant where the game lacks it), a Macho Brace is unequipped where it doesn't exist, and past battles keep their original game's rules. The Planner lives on the Log battle tab.
+Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page shows that game as a badge, selects it in the header when opened, and returns to the party if the header changes. "Move to another game" works like a HOME transfer: Pokérus stays recorded (dormant where the game lacks it), a Macho Brace is unequipped where it doesn't exist, and past battles keep their original game's rules. The Planner lives on the Log battle tab, above "Who gains EVs": it shows each KO's breakdown (`koBreakdown()`) and warns loudly when the next KO or the full KO count overshoots a target (cap-absorbed gains don't count), suggesting an exact finish with +10/+1 items the game has. Log battle also flags overshoots before logging.
 
 ## Gotchas
 - Species search reads the input on every keystroke (`@input`), not `v-model`: Android keyboards hold words in IME composition, which `v-model` waits out.
