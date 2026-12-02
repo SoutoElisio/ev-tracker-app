@@ -2,13 +2,14 @@
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { games, items, rulesById, speciesById } from '../../data';
+import { applyItemTimes } from '../../rules/items';
 import { remaining } from '../../rules/planner';
 import { HELD_ITEMS, HELD_ITEM_LABELS, STATS, STAT_LABELS, spreadTotal, type EvSpread, type GameId, type HeldItem } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import EvBars from '../components/EvBars.vue';
 import StatInputs from '../components/StatInputs.vue';
 import { TARGET_PRESETS } from '../presets';
-import { yieldText } from '../format';
+import { itemResultText, yieldText } from '../format';
 import { fixOvershootHint } from '../hints';
 import { showToast } from '../toast';
 
@@ -88,10 +89,17 @@ function saveEvs() {
   showToast({ text: 'EVs corrected.', action: { label: 'Undo', run: tracker.undo } });
 }
 function use(itemId: string, name: string) {
-  const before = spreadTotal(evs.value);
-  tracker.useItem(props.id, itemId, itemCount.value);
-  const delta = spreadTotal(tracker.evsOf(props.id)) - before;
-  showToast({ text: `${name} ×${itemCount.value}: ${delta >= 0 ? '+' : ''}${delta} EVs`, action: { label: 'Undo', run: tracker.undo } });
+  const item = items.find((i) => i.id === itemId);
+  if (!item) return;
+  const before = evs.value;
+  // Only uses that change something are logged: in the games, a no-effect item isn't consumed.
+  const { after, used } = applyItemTimes(before, item.effect, rules.value, itemCount.value);
+  if (used > 0) tracker.useItem(props.id, itemId, used);
+  const text = itemResultText(name, item.effect, itemCount.value, used, before, after, {
+    perStat: Math.min(rules.value.addItemCap, rules.value.perStatCap),
+    total: rules.value.totalCap,
+  });
+  showToast({ text, action: used > 0 ? { label: 'Undo', run: tracker.undo } : undefined }, 5000);
 }
 function toggleParty() {
   if (!mon.value) return;

@@ -33,13 +33,14 @@ const total = computed(() => spreadTotal(props.evs));
         <div v-if="r.tgt" class="target" :style="{ left: `calc(${r.tgtPct}% - 1px)` }" />
       </div>
       <span class="num" :title="r.status === 'over' ? 'Over target' : undefined">{{ r.cur }}</span>
-      <span class="tgt muted">{{ r.tgt ? `/ ${r.tgt}` : '' }}</span>
+      <span v-if="hasTarget" class="tgt muted"><span>/</span><span>{{ r.tgt }}</span></span>
+      <span v-else />
     </div>
     <div class="bar total">
       <span>Total</span>
       <span />
       <span class="num" :style="{ color: total >= totalCap ? 'var(--ok)' : undefined }">{{ total }}</span>
-      <span class="tgt muted">/ {{ totalCap }}</span>
+      <span class="tgt muted"><span>/</span><span>{{ totalCap }}</span></span>
     </div>
   </div>
 </template>
