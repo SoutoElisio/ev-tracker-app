@@ -153,8 +153,9 @@ In Android Studio, select your phone in the device dropdown and click the green 
 
 **Command-line option** (the same result as 3.6, for scripting):
 ```powershell
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; cd android; .\gradlew.bat assembleDebug; cd ..
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"; cd android; .\gradlew.bat assembleDebug; cd ..
 ```
+- **Expect:** `BUILD SUCCESSFUL` after 1–2 minutes (longer the first time), and the APK at `android\app\build\outputs\apk\debug\app-debug.apk`.
 
 ### How updates reach the phone (route B)
 Change the code, run `npm run android:sync`, then click **Run ▶** again (or rebuild the APK). The app updates in place and keeps its data.
