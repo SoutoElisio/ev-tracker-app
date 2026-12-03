@@ -161,7 +161,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; $env:ANDROID_HOM
 Change the code, run `npm run android:sync`, then click **Run ▶** again (or rebuild the APK). The app updates in place and keeps its data. If you changed the icon (`public/icon.svg`), run `npm run android:icons` first.
 
 ### Important: data does not move between routes
-The PWA (route A) and the APK (route B) store data separately, even on the same phone. To move data, open **Settings → Download backup** (or **Copy backup**) in one, and **Restore** in the other. The **Download backup** button may not work inside the APK yet; use **Copy backup** there.
+The PWA (route A) and the APK (route B) store data separately, even on the same phone. To move data, open **Settings** in one and save a backup: **Download backup** in the PWA, or **Save backup file** in the APK, which opens Android's share menu so you can pick Drive, Files or email. Then use **Restore from a file** in the other. **Copy backup** and **paste a backup** also work in both.
 
 ---
 

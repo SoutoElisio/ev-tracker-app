@@ -1,3 +1,9 @@
+plugins {
+    // Lets Gradle download the Java version a plugin asks for (e.g. Java 21 for
+    // @capacitor/filesystem) when only Android Studio's bundled Java is installed.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 include ':app'
 
 apply from: 'capacitor.settings.gradle'

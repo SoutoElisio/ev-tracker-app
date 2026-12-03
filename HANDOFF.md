@@ -23,12 +23,11 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 
 ## Known gaps / next sessions (suggested order)
 1. Part 3 of the guide is done: the debug APK is installed on the owner's phone. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
-2. Backup inside the APK: blob download doesn't work in Android WebView. Add `@capacitor/filesystem` + `@capacitor/share`.
-3. Confirm the unverified rules above and flip `verified` in `data/games.json`.
-4. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
-5. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question settled).
-6. Beta (Gate 3): 10 testers log a full spread.
-7. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
+2. Confirm the unverified rules above and flip `verified` in `data/games.json`.
+3. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
+4. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question settled).
+5. Beta (Gate 3): 10 testers log a full spread.
+6. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
 ## Game model
 Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page shows that game as a badge, selects it in the header when opened, and returns to the party if the header changes. "Move to another game" works like a HOME transfer: Pokérus stays recorded (dormant where the game lacks it), a Macho Brace is unequipped where it doesn't exist, and past battles keep their original game's rules. The Planner lives on the Log battle tab, above "Who gains EVs": it shows each KO's breakdown (`koBreakdown()`) and warns loudly when the next KO or the full KO count overshoots a target (cap-absorbed gains don't count), suggesting an exact finish with +10/+1 items the game has. Log battle also flags overshoots before logging.
@@ -42,3 +41,5 @@ Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page 
 - esbuild's install script is allowed via `allowScripts` in package.json (npm 11).
 - Git identity is set locally in this repo only.
 - Android launcher icons and splash screens are generated from `public/icon.svg` by `npm run android:icons` (`scripts/build-android-icons.ts`). Change the SVG, rerun it, then `npm run android:sync`. Don't edit the PNGs in `android/app/src/main/res` by hand.
+- Backups in the APK go through `src/ui/backup.ts`: Android WebView ignores `<a download>`, so the app writes the file to the cache folder (`@capacitor/filesystem`) and opens the share sheet (`@capacitor/share`).
+- `@capacitor/filesystem` compiles with a Java 21 toolchain, but Android Studio bundles a newer Java. `android/settings.gradle` applies the foojay toolchain resolver so Gradle downloads Java 21 itself on the first build.

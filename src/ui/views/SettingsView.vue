@@ -3,19 +3,22 @@ import { ref } from 'vue';
 import { SOURCE_LABELS, gamesData, speciesData, unverifiedRules } from '../../data';
 import { useTracker } from '../../store/tracker';
 import { showToast } from '../toast';
+import { backupFileName, saveBackup } from '../backup';
+import { Capacitor } from '@capacitor/core';
 
 const tracker = useTracker();
 const unverified = unverifiedRules();
 const importText = ref('');
 const version = __APP_VERSION__;
 
-function download() {
-  const blob = new Blob([tracker.exportJson()], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `ev-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+const saveLabel = Capacitor.isNativePlatform() ? 'Save backup file' : 'Download backup';
+
+async function download() {
+  try {
+    await saveBackup(tracker.exportJson(), backupFileName());
+  } catch (e) {
+    showToast({ text: `Couldn't save the backup: ${(e as Error).message}. Use Copy backup instead.` }, 6000);
+  }
 }
 async function copy() {
   await navigator.clipboard.writeText(tracker.exportJson());
@@ -48,7 +51,7 @@ function reset() {
       <h3>Backup</h3>
       <p class="small muted">Your data lives only on this device. Export a backup before clearing browser data or switching phones.</p>
       <div class="row wrap">
-        <button class="primary" @click="download">Download backup</button>
+        <button class="primary" @click="download">{{ saveLabel }}</button>
         <button @click="copy">Copy backup</button>
       </div>
       <label class="field"><span>Restore from a file</span><input type="file" accept="application/json,.json" @change="importFile" /></label>
