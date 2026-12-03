@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit",
     "data:species": "tsx scripts/build-species.ts",
+    "android:icons": "tsx scripts/build-android-icons.ts",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android"
   },
@@ -30,6 +31,7 @@
     "@types/node": "^26.6.11",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-vue": "^6.1.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
