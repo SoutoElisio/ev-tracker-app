@@ -53,6 +53,8 @@ export const useTracker = defineStore('tracker', () => {
   const monsInGame = computed(() => mons.value.filter((m) => m.game === game.value));
   const party = computed(() => monsInGame.value.filter((m) => m.inParty));
   const boxed = computed(() => monsInGame.value.filter((m) => !m.inParty));
+  /** Party members that gain EVs from a battle: everyone not marked fainted. */
+  const gainers = computed(() => party.value.filter((m) => !m.fainted));
   const rules = computed(() => rulesById[game.value]);
   const getMon = (id: string) => mons.value.find((m) => m.id === id);
 
@@ -74,6 +76,7 @@ export const useTracker = defineStore('tracker', () => {
       heldItem: 'none',
       pokerus: false,
       inParty: party.value.length < PARTY_SIZE,
+      fainted: false,
       createdAt: now(),
     };
     mons.value = [...mons.value, mon];
@@ -85,6 +88,11 @@ export const useTracker = defineStore('tracker', () => {
 
   function updateMon(id: string, patch: Partial<Pick<Mon, 'nickname' | 'target' | 'heldItem' | 'pokerus'>>) {
     mons.value = mons.value.map((m) => (m.id === id ? { ...m, ...patch } : m));
+  }
+
+  /** Marks a Pokémon fainted (gains no EVs) or not. Nothing clears it but the player. */
+  function setFainted(id: string, fainted: boolean) {
+    mons.value = mons.value.map((m) => (m.id === id ? { ...m, fainted } : m));
   }
 
   /** Moves a Pokémon between party and box. Returns false if the party is full. */
@@ -122,12 +130,12 @@ export const useTracker = defineStore('tracker', () => {
   }
 
   // ---- events ----
-  /** Logs `count` KOs of a species for the given party members (default: whole party). */
+  /** Logs `count` KOs of a species for the given party members (default: all that haven't fainted). Fainted ones never gain. */
   function logBattle(speciesId: string, count: number, memberIds?: string[]) {
     const sp = speciesById.get(speciesId);
     if (!sp) throw new Error(`Unknown species ${speciesId}`);
-    const ids = memberIds ?? party.value.map((m) => m.id);
-    const members = party.value
+    const ids = memberIds ?? gainers.value.map((m) => m.id);
+    const members = gainers.value
       .filter((m) => ids.includes(m.id))
       .map((m) => ({ monId: m.id, heldItem: m.heldItem as HeldItem, pokerus: m.pokerus }));
     if (!members.length || count < 1) return;
@@ -180,8 +188,8 @@ export const useTracker = defineStore('tracker', () => {
 
   return {
     game, mons, events, lastBattle,
-    evState, evsOf, monsInGame, party, boxed, rules, getMon,
-    addMon, updateMon, setInParty, moveToGame, removeMon,
+    evState, evsOf, monsInGame, party, boxed, gainers, rules, getMon,
+    addMon, updateMon, setFainted, setInParty, moveToGame, removeMon,
     logBattle, useItem, setEvs, undo, deleteEvent,
     exportJson, importJson, resetAll,
   };

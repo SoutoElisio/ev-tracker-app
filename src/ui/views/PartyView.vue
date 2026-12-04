@@ -23,19 +23,26 @@ const speciesName = (id: string) => speciesById.get(id)?.name ?? id;
       <RouterLink to="/add" class="button primary">Add your first Pokémon</RouterLink>
     </div>
 
-    <RouterLink v-for="m in party" :key="m.id" :to="`/mon/${m.id}`" class="card card-link">
+    <div v-for="m in party" :key="m.id" class="card party-card" :class="{ fainted: m.fainted }">
       <div class="row between" style="margin-bottom: 0.5rem">
-        <div>
+        <RouterLink :to="`/mon/${m.id}`" class="card-link grow">
           <strong>{{ m.nickname }}</strong>
           <span v-if="m.nickname !== speciesName(m.speciesId)" class="muted small"> · {{ speciesName(m.speciesId) }}</span>
-        </div>
+        </RouterLink>
         <div class="row wrap" style="justify-content: flex-end">
           <span v-if="m.heldItem !== 'none'" class="badge accent">{{ HELD_ITEM_LABELS[m.heldItem] }}</span>
           <span v-if="m.pokerus && rules.pokerus" class="badge warn">Pokérus</span>
+          <label class="fainted-toggle small">
+            <input type="checkbox" :checked="m.fainted" :aria-label="`${m.nickname} fainted`" @change="tracker.setFainted(m.id, ($event.target as HTMLInputElement).checked)" />
+            Fainted
+          </label>
         </div>
       </div>
-      <EvBars :evs="tracker.evsOf(m.id)" :target="m.target" :per-stat-cap="rules.perStatCap" :total-cap="rules.totalCap" />
-    </RouterLink>
+      <RouterLink :to="`/mon/${m.id}`" class="card-link bars-link">
+        <EvBars :evs="tracker.evsOf(m.id)" :target="m.target" :per-stat-cap="rules.perStatCap" :total-cap="rules.totalCap" />
+      </RouterLink>
+      <p v-if="m.fainted" class="small muted" style="margin: 0.5rem 0 0">Fainted: gains no EVs from battles until you untick it.</p>
+    </div>
 
     <template v-if="boxed.length">
       <h3 style="margin-top: 1.25rem">Box (not in party, gains nothing from battles)</h3>

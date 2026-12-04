@@ -154,3 +154,7 @@ label.field > span { display: block; font-size: 0.85rem; color: var(--muted); ma
   color: var(--text); text-decoration: none;
 }
 .icon-button:active { background: var(--track); }
+.party-card.fainted .bars-link { opacity: 0.45; }
+.fainted-toggle { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0 0.15rem; color: var(--muted); cursor: pointer; }
+.fainted-toggle input { width: 20px; height: 20px; }
+.party-card.fainted .fainted-toggle { color: var(--danger); font-weight: 600; }

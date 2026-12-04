@@ -30,6 +30,34 @@ describe('tracker store', () => {
     expect(t.evsOf(b.id).hp).toBe(0);
   });
 
+  it('a Pokémon marked fainted gains nothing until it is unmarked', () => {
+    const t = useTracker();
+    const a = t.addMon({ speciesId: 'garchomp' });
+    const b = t.addMon({ speciesId: 'gholdengo' });
+    expect(a.fainted).toBe(false);
+    t.setFainted(b.id, true);
+    expect(t.gainers.map((m) => m.id)).toEqual([a.id]);
+    t.logBattle('lechonk', 2);
+    t.logBattle('lechonk', 1, [a.id, b.id]); // even if picked explicitly
+    t.setInParty(b.id, false);
+    t.setInParty(b.id, true);
+    expect(t.getMon(b.id)?.fainted).toBe(true); // boxing doesn't clear it
+    expect(t.evsOf(b.id).hp).toBe(0);
+    t.setFainted(b.id, false);
+    t.logBattle('lechonk', 1);
+    expect(t.evsOf(a.id).hp).toBe(4);
+    expect(t.evsOf(b.id).hp).toBe(1);
+  });
+
+  it('reads older saves without the fainted flag as not fainted', () => {
+    const t = useTracker();
+    const a = t.addMon({ speciesId: 'garchomp' });
+    const old = JSON.parse(t.exportJson());
+    delete old.mons[0].fainted;
+    t.importJson(JSON.stringify(old));
+    expect(t.getMon(a.id)?.fainted).toBe(false);
+  });
+
   it('changing a held item later does not rewrite past battles', () => {
     const t = useTracker();
     const a = t.addMon({ speciesId: 'garchomp' });

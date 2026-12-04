@@ -13,12 +13,12 @@ import { finishHint } from '../hints';
 import { showToast } from '../toast';
 
 const tracker = useTracker();
-const { game, party, rules, lastBattle } = storeToRefs(tracker);
+const { game, party, gainers, rules, lastBattle } = storeToRefs(tracker);
 
 const speciesId = ref<string | null>(null);
 const count = ref(1);
-const selected = ref<string[]>(party.value.map((m) => m.id));
-watch(party, (p) => (selected.value = p.map((m) => m.id)));
+const selected = ref<string[]>(gainers.value.map((m) => m.id));
+watch(gainers, (g) => (selected.value = g.map((m) => m.id)));
 
 const sp = computed(() => (speciesId.value ? speciesById.get(speciesId.value) : undefined));
 const last = computed(() => (lastBattle.value ? speciesById.get(lastBattle.value.speciesId) : undefined));
@@ -62,7 +62,7 @@ const plans = computed(() => {
 });
 
 function log(id = speciesId.value, n = count.value) {
-  if (!id || n < 1) return;
+  if (!id || n < 1 || !selected.value.length) return;
   const before = party.value.reduce((t, m) => t + spreadTotal(tracker.evsOf(m.id)), 0);
   tracker.logBattle(id, n, selected.value);
   const after = party.value.reduce((t, m) => t + spreadTotal(tracker.evsOf(m.id)), 0);
@@ -83,7 +83,7 @@ function log(id = speciesId.value, n = count.value) {
     </div>
 
     <template v-else>
-      <button v-if="last && lastBattle" class="primary block" @click="log(lastBattle.speciesId, lastBattle.count)">
+      <button v-if="last && lastBattle" class="primary block" :disabled="!selected.length" @click="log(lastBattle.speciesId, lastBattle.count)">
         Repeat: {{ lastBattle.count }}× {{ last.name }} ({{ yieldText(last.yield) }})
       </button>
 
@@ -130,12 +130,12 @@ function log(id = speciesId.value, n = count.value) {
 
       <div class="card">
         <h3>Who gains EVs</h3>
-        <p class="small muted">Every party member that hasn't fainted. Untick fainted ones.</p>
+        <p class="small muted">Every party member that hasn't fainted. Untick one to leave it out of this battle only; mark it fainted on the Party tab to leave it out until you unmark it.</p>
         <ul class="list">
           <li v-for="m in party" :key="m.id">
             <label class="row">
-              <input v-model="selected" type="checkbox" :value="m.id" :aria-label="m.nickname" />
-              <span class="grow">{{ m.nickname }}</span>
+              <input v-model="selected" type="checkbox" :value="m.id" :aria-label="m.nickname" :disabled="m.fainted" />
+              <span class="grow" :class="{ muted: m.fainted }">{{ m.nickname }}<span v-if="m.fainted" class="small"> · fainted</span></span>
               <span class="small muted">{{ preview.find((p) => p.id === m.id)?.delta }}</span>
             </label>
             <div v-for="o in preview.find((p) => p.id === m.id)?.over ?? []" :key="o.stat" class="small" style="color: var(--danger)">

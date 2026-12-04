@@ -21,6 +21,8 @@ export const monSchema = z.object({
   heldItem: z.enum(HELD_ITEMS),
   pokerus: z.boolean(),
   inParty: z.boolean(),
+  /** Fainted Pokémon gain no EVs. Stays set until the player unmarks it. Older saves lack it. */
+  fainted: z.boolean().default(false),
   createdAt: z.string(),
 });
 

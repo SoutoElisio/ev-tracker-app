@@ -27,7 +27,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 
 ## Known gaps / next sessions (suggested order)
 1. Part 3 of the guide is done: the debug APK is installed on the owner's phone. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
-2. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
+2. Training picks per stat and game: the Pokémon to defeat for each stat, plus where to find them. Owner: highest yield alone is not enough, a good pick must be easy to find in the wild, so this follows the picks in established online guides (each with its source), not a yield ranking.
 3. Beta (Gate 3): 10 testers log a full spread.
 4. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
@@ -45,3 +45,4 @@ Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page 
 - Android launcher icons and splash screens are generated from `public/icon.svg` by `npm run android:icons` (`scripts/build-android-icons.ts`). Change the SVG, rerun it, then `npm run android:sync`. Don't edit the PNGs in `android/app/src/main/res` by hand.
 - Backups in the APK go through `src/ui/backup.ts`: Android WebView ignores `<a download>`, so the app writes the file to the cache folder (`@capacitor/filesystem`) and opens the share sheet (`@capacitor/share`).
 - `@capacitor/filesystem` compiles with a Java 21 toolchain, but Android Studio bundles a newer Java. `android/settings.gradle` applies the foojay toolchain resolver so Gradle downloads Java 21 itself on the first build.
+- "Fainted" (`mon.fainted`) is set on the party card and stays until the player unticks it; boxing or moving games doesn't clear it. `logBattle` never gives EVs to a fainted Pokémon, even when it is passed explicitly. Older saves without the field load as not fainted (zod default).
