@@ -7,7 +7,11 @@ import pkg from './package.json' with { type: 'json' };
 // Relative base so the same build works on GitHub Pages (sub-path), localhost and inside Capacitor.
 export default defineConfig({
   base: './',
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    // Shown in Settings so you can tell which build a phone is running.
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'),
+  },
   plugins: [
     vue(),
     VitePWA({

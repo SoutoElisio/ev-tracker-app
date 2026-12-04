@@ -10,6 +10,7 @@ const tracker = useTracker();
 const unverified = unverifiedRules();
 const importText = ref('');
 const version = __APP_VERSION__;
+const buildTime = __BUILD_TIME__;
 
 const saveLabel = Capacitor.isNativePlatform() ? 'Save backup file' : 'Download backup';
 
@@ -82,7 +83,7 @@ function reset() {
         <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener" style="margin-right: 0.5rem">{{ SOURCE_LABELS[key] ?? key }}</a>
       </p>
       <p class="muted">
-        EV Tracker {{ version }} is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
+        EV Tracker {{ version }} (built {{ buildTime }}) is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
         Pokémon and its names are trademarks of their owners.
       </p>
     </div>
