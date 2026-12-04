@@ -16,7 +16,7 @@
         "totalCap": { "value": 510, "verified": true, "source": "ev" },
         "powerItemBonus": { "value": 8, "verified": true, "source": "ev", "note": "+8 from Gen 7 onward." },
         "addItemCap": { "value": 252, "verified": true, "source": "ev", "note": "Vitamins could not pass 100 before Gen 8." },
-        "pokerus": { "value": true, "verified": false, "source": "pokerus" },
+        "pokerus": { "value": true, "verified": true, "source": "pokerus", "note": "Doubles EVs, as in earlier games. Confirmed by the owner, 4 Dec 2026." },
         "machoBrace": { "value": true, "verified": true, "source": "machoBrace", "note": "10 BP in Hammerlocke, or Cram-o-matic." },
         "benchedGainFull": { "value": true, "verified": true, "source": "expShare", "note": "Every non-fainted party member gets all EVs." }
       }
@@ -29,8 +29,8 @@
         "perStatCap": { "value": 252, "verified": true, "source": "ev" },
         "totalCap": { "value": 510, "verified": true, "source": "ev" },
         "powerItemBonus": { "value": 8, "verified": true, "source": "ev" },
-        "addItemCap": { "value": 252, "verified": false, "source": "ev" },
-        "pokerus": { "value": true, "verified": false, "source": "pokerus" },
+        "addItemCap": { "value": 252, "verified": true, "source": "ev", "note": "Vitamins go up to 252; the 100 limit was Gen 3 to 7 only. Confirmed by the owner, 4 Dec 2026." },
+        "pokerus": { "value": true, "verified": true, "source": "pokerus", "note": "Doubles EVs, as in earlier games. Confirmed by the owner, 4 Dec 2026." },
         "machoBrace": { "value": true, "verified": true, "source": "machoBrace" },
         "benchedGainFull": { "value": true, "verified": true, "source": "expShare" }
       }

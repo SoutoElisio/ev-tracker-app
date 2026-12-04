@@ -61,11 +61,13 @@ function reset() {
     </div>
 
     <div class="card">
-      <h3>Rules awaiting cross-reference</h3>
-      <p class="small muted">Checked and in use, but still being cross-referenced with a second source.</p>
-      <ul class="small">
-        <li v-for="u in unverified" :key="u">{{ u }}</li>
-      </ul>
+      <template v-if="unverified.length">
+        <h3>Rules awaiting cross-reference</h3>
+        <p class="small muted">Checked and in use, but still being cross-referenced with a second source.</p>
+        <ul class="small">
+          <li v-for="u in unverified" :key="u">{{ u }}</li>
+        </ul>
+      </template>
       <h3>Assumptions</h3>
       <ul class="small">
         <li v-for="a in gamesData.assumptions" :key="a">{{ a }}</li>

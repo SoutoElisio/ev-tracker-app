@@ -16,18 +16,20 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - From Bulbapedia (read in a browser; automated fetches get 403): 252/510 caps; vitamins +10 up to 252 from Gen 8; feathers +1; berries −10 from Gen 5; Power items +8 from Gen 7, doubled by Pokérus; **no Pokérus in SV**; Macho Brace unobtainable in SV; Max Raids give no EVs; Fresh-Start Mochi resets; mochi +10; with the always-on Exp. Share, every non-fainted party member gets the full EVs.
 - In the browser (production build, mobile viewport): 3 KOs of Dreepy with Power Anklet = +27 Spe; 30 Carbos clamp at 252; undo; the app reloads with the server stopped, served by the service worker.
 
-## Awaiting cross-reference (shown in the app under Settings, as bare "Game: Rule" lines)
-- Pokérus present in SwSh and BDSP (assumed yes).
-- BDSP vitamin cap 252 (assumed, from the Gen 8 change).
-- Feathers in BDSP, and which EV berries each game sells.
+## Confirmed by the owner (4 Dec 2026)
+- Pokérus exists in SwSh and BDSP and doubles EVs, as in earlier games.
+- BDSP vitamins go up to 252 (the 100 limit was Gen 3 to 7 only).
+- No feathers in BDSP. The six EV-lowering berries are in all three games.
+- No rules are left unverified; Settings hides the "awaiting cross-reference" list while it is empty. A new rule that isn't confirmed gets `"verified": false` and shows up there again.
+
+## Out of scope
+- Poké Jobs (SwSh): players using them for EVs follow a guide already, so there's nothing to track by hand.
 
 ## Known gaps / next sessions (suggested order)
 1. Part 3 of the guide is done: the debug APK is installed on the owner's phone. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
-2. Confirm the unverified rules above and flip `verified` in `data/games.json`.
-3. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
-4. Gen 8 extras: Poké Jobs (needs the 96 vs 128 Pokérus question settled).
-5. Beta (Gate 3): 10 testers log a full spread.
-6. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
+2. UX from real use: per-member "fainted" quick toggle on the party card, a stat-focused species list ("best Spe trainers in this game"), and per-game training spots.
+3. Beta (Gate 3): 10 testers log a full spread.
+4. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
 ## Game model
 Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page shows that game as a badge, selects it in the header when opened, and returns to the party if the header changes. "Move to another game" works like a HOME transfer: Pokérus stays recorded (dormant where the game lacks it), a Macho Brace is unequipped where it doesn't exist, and past battles keep their original game's rules. The Planner lives on the Log battle tab, above "Who gains EVs": it shows each KO's breakdown (`koBreakdown()`) and warns loudly when the next KO or the full KO count overshoots a target (cap-absorbed gains don't count), suggesting an exact finish with +10/+1 items the game has. Log battle also flags overshoots before logging.

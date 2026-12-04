@@ -43,12 +43,22 @@ describe('games.json', () => {
 
 describe('unverifiedRules', () => {
   it('gives bare "Game: Rule" lines', () => {
-    expect(unverifiedRules()).toContain('Sword / Shield: Pokérus');
     for (const line of unverifiedRules()) expect(line).toMatch(/^[^:]+: [^—]+$/);
+  });
+  it('is empty: Pokérus in SwSh and BDSP and the BDSP vitamin cap are confirmed', () => {
+    expect(rulesById.swsh.pokerus).toBe(true);
+    expect(rulesById.bdsp.pokerus).toBe(true);
+    expect(rulesById.bdsp.addItemCap).toBe(252);
+    expect(unverifiedRules()).toEqual([]);
   });
 });
 
 describe('items.json', () => {
+  it('has no feathers in BDSP, and EV berries in all three games', () => {
+    const inGame = (g: string, re: RegExp) => items.filter((i) => i.games.includes(g as never) && re.test(i.id));
+    expect(inGame('bdsp', /-feather$/)).toEqual([]);
+    for (const g of ['swsh', 'bdsp', 'sv']) expect(inGame(g, /-berry$/)).toHaveLength(6);
+  });
   it('has the six vitamins, berries and the reset mochi', () => {
     expect(items.filter((i) => i.group === 'vitamin')).toHaveLength(6);
     expect(items.filter((i) => i.group === 'berry')).toHaveLength(6);
