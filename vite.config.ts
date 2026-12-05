@@ -23,7 +23,7 @@ export default defineConfig({
         name: 'EV Tracker',
         short_name: 'EV Tracker',
         description: 'Track Pokémon Effort Values for Gen 8 and Gen 9. Unofficial fan project.',
-        theme_color: '#1f6feb',
+        theme_color: '#13307a',
         background_color: '#0d1117',
         display: 'standalone',
         orientation: 'portrait',

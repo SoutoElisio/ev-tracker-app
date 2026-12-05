@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1f6feb"/>
-  <g transform="translate(256 262)" fill="none" stroke-linejoin="round">
-    <polygon points="0,-170 147,-85 147,85 0,170 -147,85 -147,-85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14"/>
-    <polygon points="0,-85 74,-42 74,42 0,85 -74,42 -74,-42" stroke="#ffffff" stroke-opacity="0.25" stroke-width="10"/>
-    <polygon points="0,-150 118,-68 60,35 0,120 -50,29 -130,-75" fill="#ffffff" fill-opacity="0.92" stroke="#ffffff" stroke-width="10"/>
+  <!-- EV Training Ledger: a stat hexagon (HP at the top, clockwise Atk, Def, Spe, SpD, SpA).
+       Atk and Spe are maxed (252), marked by sparkles at their corners. Android icons and
+       splash screens are built from this file: npm run android:icons. Web icons: npm run pwa:icons. -->
+  <rect width="512" height="512" rx="112" fill="#13307a"/>
+  <g>
+    <polygon points="256.0,138.0 358.2,197.0 358.2,315.0 256.0,374.0 153.8,315.0 153.8,197.0" fill="#ffffff" fill-opacity="0.1" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <line x1="256" y1="138" x2="256" y2="374" stroke="#fff" stroke-width="3.5" stroke-opacity="0.5"/>
+    <line x1="358.2" y1="197" x2="153.8" y2="315" stroke="#fff" stroke-width="3.5" stroke-opacity="0.5"/>
+    <line x1="358.2" y1="315" x2="153.8" y2="197" stroke="#fff" stroke-width="3.5" stroke-opacity="0.5"/>
+    <polygon points="256.0,206.4 358.2,197.0 286.7,273.7 256.0,374.0 221.3,276.1 217.2,233.6" fill="#c6d84e" fill-opacity="0.9" stroke-linejoin="round"/>
+    <text x="256.0" y="84.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">HP</text>
+    <text x="405.0" y="170.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">Atk</text>
+    <text x="405.0" y="342.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">Def</text>
+    <text x="256.0" y="428.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">Spe</text>
+    <text x="107.0" y="342.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">SpD</text>
+    <text x="107.0" y="170.0" font-family="Segoe UI, Roboto, sans-serif" font-weight="700" font-size="40" fill="#f4c430" text-anchor="middle" dominant-baseline="central">SpA</text>
+    <path transform="translate(359.9 196.0) scale(2.4)" d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z" fill="#f4c430"/>
+    <path transform="translate(256.0 376.0) scale(2.4)" d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z" fill="#f4c430"/>
   </g>
 </svg>

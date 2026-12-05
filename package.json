@@ -15,6 +15,7 @@
     "typecheck": "vue-tsc --noEmit",
     "data:species": "tsx scripts/build-species.ts",
     "android:icons": "tsx scripts/build-android-icons.ts",
+    "pwa:icons": "pwa-assets-generator",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android"
   },

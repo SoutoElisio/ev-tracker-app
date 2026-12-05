@@ -35,7 +35,7 @@ export function iconColor(svg: string): string {
   return m[1]!;
 }
 
-/** The glyph of icon.svg: its <g> group, drawn around (256, 262) in a 512 box. */
+/** The glyph of icon.svg: its <g> group (chart, labels, sparkles), centred on GLYPH_CENTER in a 512 box. */
 function glyph(svg: string): string {
   const m = svg.match(/<g[\s\S]*<\/g>/);
   if (!m) throw new Error('icon.svg: no <g> glyph group found');
@@ -43,7 +43,9 @@ function glyph(svg: string): string {
 }
 
 const GLYPH_CENTER = { x: 256, y: 262 };
-const GLYPH_RADIUS = 177; // outer hexagon (170) plus half its stroke
+/** Farthest drawn pixel of the glyph from GLYPH_CENTER (stat labels included), measured from the
+ *  rendered icon. Re-measure if icon.svg changes, or the adaptive crop may clip the labels. */
+const GLYPH_RADIUS = 212;
 
 /** An SVG of the glyph alone on a transparent square, the glyph taking `share` of its width. */
 function glyphSvg(svg: string, share: number): string {
