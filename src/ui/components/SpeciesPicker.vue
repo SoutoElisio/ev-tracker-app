@@ -71,7 +71,7 @@ function choose(s: Species) {
     <p v-if="open && query && !results.length" class="small muted">
       No match in this game.
     </p>
-    <label v-if="open" class="row small muted" style="margin-top: 0.35rem">
+    <label v-if="open" class="row small muted mt-1">
       <input v-model="allGames" type="checkbox" /> Search all Gen 8/9 species, not just this game
     </label>
   </div>

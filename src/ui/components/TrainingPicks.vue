@@ -35,12 +35,13 @@ const anyNeeds = computed(() => Object.values(props.needs).some((n) => n));
     <ul class="list">
       <li v-for="p in picks" :key="p.speciesId">
         <button class="pick" @click="emit('pick', p.speciesId)">
-          <span class="row between" style="width: 100%">
-            <strong>{{ p.name }} <span class="muted small">+{{ p.yield }} {{ STAT_LABELS[stat] }}</span></strong>
-            <span v-if="p.stage" class="badge">{{ STAGE_LABELS[p.stage] }}</span>
+          <span class="pick-head">
+            <strong>{{ p.name }}</strong>
+            <span class="pick-yield">+{{ p.yield }} {{ STAT_LABELS[stat] }}</span>
           </span>
-          <span v-for="(s, i) in p.spots" :key="i" class="spot small">
-            <span>{{ s.location }}<template v-if="s.levels"> · Lv. {{ s.levels }}</template><span v-if="s.stage && !p.stage" class="muted"> · {{ STAGE_LABELS[s.stage] }}</span></span>
+          <span v-for="(s, i) in p.spots" :key="i" class="pick-spot">
+            <span class="pick-loc">{{ s.location }}<template v-if="s.levels"> · Lv. {{ s.levels }}</template></span>
+            <span v-if="s.stage" class="badge">{{ STAGE_LABELS[s.stage] }}</span>
           </span>
         </button>
       </li>
@@ -50,9 +51,14 @@ const anyNeeds = computed(() => Object.values(props.needs).some((n) => n));
 </template>
 
 <style scoped>
+.list li { padding: 0.75rem 0; }
 .pick {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem;
-  width: 100%; text-align: left; border: 0; padding: 0.2rem 0; min-height: 44px; background: transparent;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem;
+  width: 100%; text-align: left; border: 0; border-radius: 0; padding: 0; min-height: 44px; background: transparent;
 }
-.spot { display: flex; flex-direction: column; }
+.pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.1rem; }
+.pick-yield { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick-spot { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.pick-loc { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.45; }
+.pick-spot .badge { flex: none; margin-top: 0.1rem; }
 </style>

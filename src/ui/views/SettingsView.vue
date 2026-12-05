@@ -80,9 +80,9 @@ function reset() {
         EV yields: <a :href="speciesData.source" target="_blank" rel="noopener">PokéAPI</a> ({{ speciesData.species.length }} entries, {{ speciesData.generatedAt }}),
         cross-checked against Bulbapedia.
       </p>
-      <p>
+      <p class="inline-links">
         Rules (Bulbapedia):
-        <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener" style="margin-right: 0.5rem">{{ SOURCE_LABELS[key] ?? key }}</a>
+        <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener">{{ SOURCE_LABELS[key] ?? key }}</a>
       </p>
       <p class="muted">
         EV Tracker {{ version }} (built {{ buildTime }}) is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.

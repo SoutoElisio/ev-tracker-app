@@ -111,7 +111,7 @@ function log(id = speciesId.value, n = count.value) {
         <div class="row">
           <span class="grow">How many KOs or catches?</span>
           <button class="chip" @click="count = Math.max(1, count - 1)">−</button>
-          <input v-model.number="count" type="number" min="1" max="99" style="width: 4.5rem; text-align: center" />
+          <input v-model.number="count" type="number" min="1" max="99" class="count-input" />
           <button class="chip" @click="count = count + 1">＋</button>
         </div>
       </div>
@@ -125,7 +125,7 @@ function log(id = speciesId.value, n = count.value) {
             <strong>{{ p.name }}</strong>
             <div v-for="st in p.steps" :key="st.stat" class="breakdown">Per KO, {{ STAT_LABELS[st.stat] }}: {{ st.text }}</div>
             <template v-for="row in p.perStat" :key="row.stat">
-              <div class="row between small" style="margin-top: 0.25rem">
+              <div class="row between small mt-1">
                 <span>{{ STAT_LABELS[row.stat] }}: {{ row.remaining }} to go</span><strong>{{ row.kos }} KO{{ row.kos === 1 ? '' : 's' }}</strong>
               </div>
               <div v-if="row.overshootBy > 0" class="warn-box" role="alert">
@@ -139,7 +139,7 @@ function log(id = speciesId.value, n = count.value) {
                 </template>
               </div>
             </template>
-            <p v-if="!p.perStat.length" class="small muted" style="margin: 0.25rem 0 0">{{ speciesLabel(sp, game) }} doesn't help any stat that's still short.</p>
+            <p v-if="!p.perStat.length" class="small muted m-0 mt-1">{{ speciesLabel(sp, game) }} doesn't help any stat that's still short.</p>
             <div v-if="p.overshoot.length" class="warn-box">
               <strong>⚠ Wasted EVs:</strong> each KO also adds {{ p.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, already at target.
             </div>
@@ -157,7 +157,7 @@ function log(id = speciesId.value, n = count.value) {
               <span class="grow" :class="{ muted: m.fainted }">{{ m.nickname }}<span v-if="m.fainted" class="small"> · fainted</span></span>
               <span class="small muted">{{ preview.find((p) => p.id === m.id)?.delta }}</span>
             </label>
-            <div v-for="o in preview.find((p) => p.id === m.id)?.over ?? []" :key="o.stat" class="small" style="color: var(--danger)">
+            <div v-for="o in preview.find((p) => p.id === m.id)?.over ?? []" :key="o.stat" class="small text-danger">
               ⚠ Goes {{ o.by }} {{ STAT_LABELS[o.stat] }} past its target
             </div>
           </li>
@@ -166,7 +166,7 @@ function log(id = speciesId.value, n = count.value) {
 
       <div v-if="overshootWarnings.length" class="warn-box" role="alert">
         <strong>⚠ This goes past a target.</strong> Undoing it in the game costs EV-lowering berries.
-        <ul style="margin: 0.3rem 0 0; padding-left: 1.1rem">
+        <ul class="bullets">
           <li v-for="w in overshootWarnings" :key="w">{{ w }}</li>
         </ul>
       </div>

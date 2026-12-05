@@ -47,7 +47,7 @@ function save() {
     <div class="card stack">
       <div class="row between">
         <h3>Target spread</h3>
-        <span class="small" :style="{ color: overTotal ? 'var(--danger)' : 'var(--muted)' }">{{ targetTotal }} / {{ rules.totalCap }}</span>
+        <span class="small" :class="overTotal ? 'text-danger' : 'muted'">{{ targetTotal }} / {{ rules.totalCap }}</span>
       </div>
       <div class="row wrap">
         <button v-for="p in TARGET_PRESETS" :key="p.label" type="button" class="chip" @click="target = { ...emptySpread(), ...p.spread }">
@@ -55,7 +55,7 @@ function save() {
         </button>
       </div>
       <StatInputs v-model="target" :max="rules.perStatCap" />
-      <p v-if="overTotal" class="small" style="color: var(--danger)">The target is over the {{ rules.totalCap }} total.</p>
+      <p v-if="overTotal" class="small text-danger">The target is over the {{ rules.totalCap }} total.</p>
     </div>
 
     <div class="card stack">

@@ -209,8 +209,6 @@ export type TrainingSpecies = {
   speciesId: string;
   name: string;
   yield: number;
-  /** Shared stage when every spot has the same one. */
-  stage?: Stage;
   spots: Pick<Spot, 'location' | 'stage' | 'levels'>[];
 };
 
@@ -221,10 +219,6 @@ export function trainingSpecies(game: GameId, stat: (typeof STATS)[number]): Tra
     const g = groups.get(p.speciesId) ?? { speciesId: p.speciesId, name: p.name, yield: p.yield, spots: [] };
     g.spots.push({ location: p.location, stage: p.stage, levels: p.levels });
     groups.set(p.speciesId, g);
-  }
-  for (const g of groups.values()) {
-    const stages = new Set(g.spots.map((s) => s.stage));
-    if (stages.size === 1) g.stage = g.spots[0]!.stage;
   }
   return [...groups.values()];
 }

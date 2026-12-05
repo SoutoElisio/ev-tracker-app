@@ -116,14 +116,14 @@ function remove() {
 
 <template>
   <section v-if="mon && sp" class="stack">
-    <div class="row" style="align-items: flex-start">
+    <div class="row items-start">
       <RouterLink to="/" class="icon-button" aria-label="Back to party">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </RouterLink>
       <div class="grow">
         <h2>{{ mon.nickname }}</h2>
         <div class="small muted">{{ sp.name }} · #{{ sp.dex }} · {{ mon.inParty ? 'In party' : 'In box' }}</div>
-        <span class="badge accent" style="margin-top: 0.3rem">{{ rules.name }}</span>
+        <span class="badge accent mt-1">{{ rules.name }}</span>
       </div>
     </div>
 
@@ -131,12 +131,12 @@ function remove() {
       <EvBars :evs="evs" :target="mon.target" :per-stat-cap="rules.perStatCap" :total-cap="rules.totalCap" />
       <div v-if="overRows.length" class="warn-box warn-amber">
         <strong>Over target</strong> (wasted EVs). To fix:
-        <ul style="margin: 0.25rem 0 0; padding-left: 1.1rem">
+        <ul class="bullets">
           <li v-for="o in overRows" :key="o.stat">{{ STAT_LABELS[o.stat] }} {{ o.cur }} → {{ o.tgt }}: {{ o.hint }}</li>
         </ul>
       </div>
       <p v-if="rem && remTotal > 0" class="small muted">Still needed: {{ yieldText(rem) }}</p>
-      <p v-else-if="spreadTotal(mon.target) > 0" class="small" style="color: var(--ok)"><strong>Target reached.</strong></p>
+      <p v-else-if="spreadTotal(mon.target) > 0" class="small text-ok"><strong>Target reached.</strong></p>
       <div class="row wrap">
         <button class="chip" @click="editingTarget = !editingTarget">Edit target</button>
         <button class="chip" @click="editingEvs = !editingEvs">Correct EVs</button>
@@ -163,9 +163,9 @@ function remove() {
           <option v-for="h in heldItems" :key="h" :value="h">{{ HELD_ITEM_LABELS[h] }}</option>
         </select>
       </label>
-      <label class="row">
+      <label class="row items-start">
         <input type="checkbox" :checked="mon.pokerus" :disabled="!rules.pokerus" @change="tracker.updateMon(mon.id, { pokerus: ($event.target as HTMLInputElement).checked })" />
-        <span>Has (or had) Pokérus <span class="small muted">{{ rules.pokerus ? '— doubles battle EVs, even after it is cured' : `— not in ${rules.name}` }}</span></span>
+        <span class="col"><span>Has (or had) Pokérus</span><span class="small muted">{{ rules.pokerus ? 'Doubles battle EVs, even after it is cured.' : `Not in ${rules.name}.` }}</span></span>
       </label>
       <button class="chip" @click="toggleParty">{{ mon.inParty ? 'Move to box' : 'Add to party' }}</button>
       <div class="row">
@@ -180,10 +180,10 @@ function remove() {
     <div class="card stack">
       <div class="row between">
         <h3>Use items</h3>
-        <label class="row small">×<input v-model.number="itemCount" type="number" min="1" max="30" style="width: 4.5rem" /></label>
+        <label class="row small">×<input v-model.number="itemCount" type="number" min="1" max="30" class="count-input" /></label>
       </div>
       <div v-for="g in groups" :key="g.group">
-        <div class="small muted" style="margin-bottom: 0.35rem">{{ groupLabel[g.group] }}</div>
+        <div class="small muted mb-2">{{ groupLabel[g.group] }}</div>
         <div class="row wrap">
           <button v-for="i in g.list" :key="i.id" class="chip" @click="use(i.id, i.name)">{{ i.name }}</button>
         </div>
