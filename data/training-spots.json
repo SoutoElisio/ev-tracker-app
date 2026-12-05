@@ -1,5 +1,5 @@
 {
-  "note": "Training picks from EV training guides, two or more per game. Each pick lists the guides that name it; the EV yield comes from species.json. Read in the browser on 4 Dec 2026.",
+  "note": "Training picks from EV training guides, two or more per game. Each pick lists the guides that name it; the EV yield comes from species.json. Read in the browser on 4 Dec 2026; GameFAQs and PokéJungle (BDSP) supplied by the owner on 5 Dec 2026.",
   "sources": {
     "marriland-swsh": {
       "game": "swsh",
@@ -35,6 +35,16 @@
       "game": "sv",
       "name": "Game8",
       "url": "https://game8.co/games/Pokemon-Scarlet-Violet/archives/393555"
+    },
+    "gamefaqs-bdsp": {
+      "game": "bdsp",
+      "name": "GameFAQs board guide",
+      "url": "https://gamefaqs.gamespot.com/boards/314255-pokemon-brilliant-diamond/79776728"
+    },
+    "pokejungle-bdsp": {
+      "game": "bdsp",
+      "name": "PokéJungle",
+      "url": "https://pokejungle.net/brilliant-diamond-shining-pearl/ev-training-guide/"
     }
   },
   "spots": [
@@ -252,8 +262,10 @@
       "speciesId": "bidoof",
       "location": "Route 201",
       "sources": [
-        "game8-bdsp"
-      ]
+        "game8-bdsp",
+        "pokejungle-bdsp"
+      ],
+      "note": "Very common there."
     },
     {
       "game": "bdsp",
@@ -262,7 +274,8 @@
       "location": "Route 218",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -281,7 +294,8 @@
       "location": "Routes 209 and 212",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -304,11 +318,39 @@
     },
     {
       "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "kricketune",
+      "location": "Routes 206, 212 and 215, Trophy Garden",
+      "sources": [
+        "gamefaqs-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "bibarel",
+      "location": "Route 210, in the fog",
+      "sources": [
+        "pokejungle-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "machoke",
+      "location": "Route 210, in the fog",
+      "sources": [
+        "pokejungle-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
       "stat": "def",
       "speciesId": "geodude",
       "location": "Oreburgh Mine, Ruin Maniac Cave",
       "sources": [
-        "game8-bdsp"
+        "game8-bdsp",
+        "pokejungle-bdsp"
       ]
     },
     {
@@ -326,8 +368,10 @@
       "speciesId": "hippopotas",
       "location": "Ruin Maniac Cave",
       "sources": [
-        "game8-bdsp"
-      ]
+        "game8-bdsp",
+        "pokejungle-bdsp"
+      ],
+      "note": "PokéJungle: with Geodude, the only Pokémon in the Ruin Maniac Cave."
     },
     {
       "game": "bdsp",
@@ -336,7 +380,8 @@
       "location": "Eterna Forest",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -346,7 +391,8 @@
       "location": "Eterna Forest",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -356,7 +402,8 @@
       "location": "Iron Island, Mt. Coronet",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -365,8 +412,10 @@
       "speciesId": "gastly",
       "location": "Old Chateau",
       "sources": [
-        "game8-bdsp"
-      ]
+        "game8-bdsp",
+        "pokejungle-bdsp"
+      ],
+      "note": "PokéJungle: every encounter in the Old Chateau."
     },
     {
       "game": "bdsp",
@@ -375,7 +424,8 @@
       "location": "Route 212 (north)",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
@@ -395,7 +445,8 @@
       "location": "Sendoff Spring",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ],
       "stage": "postgame"
     },
@@ -415,7 +466,9 @@
       "location": "Route 223",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp",
+        "pokejungle-bdsp"
       ]
     },
     {
@@ -424,8 +477,10 @@
       "speciesId": "starly",
       "location": "Route 201",
       "sources": [
-        "game8-bdsp"
-      ]
+        "game8-bdsp",
+        "pokejungle-bdsp"
+      ],
+      "note": "Very common there."
     },
     {
       "game": "bdsp",
@@ -443,7 +498,8 @@
       "location": "Route 218",
       "sources": [
         "game8-bdsp",
-        "segmentnext-bdsp"
+        "segmentnext-bdsp",
+        "gamefaqs-bdsp"
       ]
     },
     {
