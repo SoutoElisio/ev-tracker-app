@@ -5,9 +5,10 @@ import { speciesById } from '../../data';
 import { addEvs } from '../../rules/caps';
 import { koBreakdown, koGain } from '../../rules/battle';
 import { overshootAfter, planKos } from '../../rules/planner';
-import { STATS, STAT_LABELS, spreadTotal, type EvSpread } from '../../rules/types';
+import { STATS, STAT_LABELS, spreadTotal, type EvSpread, type Stat } from '../../rules/types';
 import { useTracker } from '../../store/tracker';
 import SpeciesPicker from '../components/SpeciesPicker.vue';
+import TrainingPicks from '../components/TrainingPicks.vue';
 import { breakdownText, yieldText } from '../format';
 import { finishHint } from '../hints';
 import { showToast } from '../toast';
@@ -19,6 +20,22 @@ const speciesId = ref<string | null>(null);
 const count = ref(1);
 const selected = ref<string[]>(gainers.value.map((m) => m.id));
 watch(gainers, (g) => (selected.value = g.map((m) => m.id)));
+
+const showSpots = ref(false);
+/** Most EVs any gaining member still needs per stat, for "Where to train". */
+const needs = computed(() => {
+  const out: Partial<Record<Stat, number>> = {};
+  for (const m of gainers.value) {
+    if (!spreadTotal(m.target)) continue;
+    const cur = tracker.evsOf(m.id);
+    for (const s of STATS) out[s] = Math.max(out[s] ?? 0, m.target[s] - cur[s]);
+  }
+  return out;
+});
+function pickSpot(id: string) {
+  speciesId.value = id;
+  showSpots.value = false;
+}
 
 const sp = computed(() => (speciesId.value ? speciesById.get(speciesId.value) : undefined));
 const last = computed(() => (lastBattle.value ? speciesById.get(lastBattle.value.speciesId) : undefined));
@@ -89,6 +106,8 @@ function log(id = speciesId.value, n = count.value) {
 
       <div class="card stack">
         <SpeciesPicker v-model="speciesId" :game="game" label="Defeated Pokémon" />
+        <button class="block" :aria-expanded="showSpots" @click="showSpots = !showSpots">{{ showSpots ? 'Hide training spots' : 'Where to train?' }}</button>
+        <TrainingPicks v-if="showSpots" :game="game" :needs="needs" @pick="pickSpot" />
         <div class="row">
           <span class="grow">How many KOs or catches?</span>
           <button class="chip" @click="count = Math.max(1, count - 1)">−</button>

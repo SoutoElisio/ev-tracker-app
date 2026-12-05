@@ -27,7 +27,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 
 ## Known gaps / next sessions (suggested order)
 1. Part 3 of the guide is done: the debug APK is installed on the owner's phone. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
-2. Training picks per stat and game: the Pokémon to defeat for each stat, plus where to find them. Owner: highest yield alone is not enough, a good pick must be easy to find in the wild, so this follows the picks in established online guides (each with its source), not a yield ranking.
+2. Training picks: more guides per game would strengthen the ranking (BDSP has Game8 plus SegmentNext, which mostly copies Game8; PokéJungle's BDSP guide is behind a bot check). Owner may name guides they trust.
 3. Beta (Gate 3): 10 testers log a full spread.
 4. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).
 
@@ -46,3 +46,4 @@ Each Pokémon belongs to one game (`mon.game`), like a real save file. Its page 
 - Backups in the APK go through `src/ui/backup.ts`: Android WebView ignores `<a download>`, so the app writes the file to the cache folder (`@capacitor/filesystem`) and opens the share sheet (`@capacitor/share`).
 - `@capacitor/filesystem` compiles with a Java 21 toolchain, but Android Studio bundles a newer Java. `android/settings.gradle` applies the foojay toolchain resolver so Gradle downloads Java 21 itself on the first build.
 - "Fainted" (`mon.fainted`) is set on the party card and stays until the player unticks it; boxing or moving games doesn't clear it. `logBattle` never gives EVs to a fainted Pokémon, even when it is passed explicitly. Older saves without the field load as not fainted (zod default).
+- "Where to train?" in Log battle reads `data/training-spots.json`: hand-written from EV training guides (sources listed in the file, read in the built-in browser where sites block automated fetches). Each pick lists the guides that name it; `trainingPicks()` ranks by how many guides name the species for that stat, then stage, then yield. Yields come from `species.json`, and `tests/spots.test.ts` rejects a pick whose species doesn't give that stat or isn't in that game (it caught SegmentNext listing Girafarig under Sp. Def). Only record a stage (`early`/`mid`/`late`/`postgame`) or level range a guide actually states.

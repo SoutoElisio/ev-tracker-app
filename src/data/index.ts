@@ -2,6 +2,7 @@ import { z } from 'zod';
 import gamesJson from '../../data/games.json';
 import itemsJson from '../../data/items.json';
 import speciesJson from '../../data/species.json';
+import spotsJson from '../../data/training-spots.json';
 import { GAME_IDS, STATS, type GameId, type GameRules, type ItemEffect, type RulesById } from '../rules/types';
 
 const statSchema = z.enum(STATS);
@@ -136,4 +137,60 @@ export function unverifiedRules(): string[] {
       .filter((k) => !g.rules[k].verified)
       .map((k) => `${g.name}: ${RULE_LABELS[k]}`),
   );
+}
+
+// ---- training picks ----
+
+const STAGES = ['early', 'mid', 'late', 'postgame'] as const;
+export type Stage = (typeof STAGES)[number];
+export const STAGE_LABELS: Record<Stage, string> = { early: 'Early game', mid: 'Mid game', late: 'Late game', postgame: 'Post-game' };
+
+const spotsSchema = z.object({
+  note: z.string(),
+  sources: z.record(z.string(), z.object({ game: gameIdSchema, name: z.string(), url: z.url() })),
+  spots: z.array(
+    z.object({
+      game: gameIdSchema,
+      stat: statSchema,
+      speciesId: z.string(),
+      location: z.string(),
+      sources: z.array(z.string()).min(1),
+      stage: z.enum(STAGES).optional(),
+      levels: z.string().optional(),
+      note: z.string().optional(),
+    }),
+  ),
+});
+
+export const spotsData = spotsSchema.parse(spotsJson);
+export type Spot = (typeof spotsData.spots)[number];
+export type TrainingPick = Spot & {
+  name: string;
+  /** EVs of this stat per KO, from species.json. */
+  yield: number;
+  /** How many guides name this species for this stat in this game (any location). */
+  agreeing: number;
+  links: { name: string; url: string }[];
+};
+
+/**
+ * Where to train a stat in a game, from the guides in training-spots.json.
+ * Species more guides agree on come first, then earlier spots, then higher yields.
+ */
+export function trainingPicks(game: GameId, stat: (typeof STATS)[number]): TrainingPick[] {
+  const spots = spotsData.spots.filter((s) => s.game === game && s.stat === stat);
+  const guidesFor = (id: string) => new Set(spots.filter((s) => s.speciesId === id).flatMap((s) => s.sources)).size;
+  const stageRank = (s?: Stage) => (s ? STAGES.indexOf(s) : 1.5);
+  return spots
+    .map((s) => {
+      const sp = speciesById.get(s.speciesId)!;
+      return {
+        ...s,
+        name: sp.name,
+        yield: sp.yield[stat],
+        agreeing: guidesFor(s.speciesId),
+        links: s.sources.map((k) => ({ name: spotsData.sources[k]!.name, url: spotsData.sources[k]!.url })),
+      };
+    })
+    .sort((a, b) => b.agreeing - a.agreeing || stageRank(a.stage) - stageRank(b.stage) || b.yield - a.yield);
 }

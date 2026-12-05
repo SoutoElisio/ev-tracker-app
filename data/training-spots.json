@@ -1,0 +1,933 @@
+{
+  "note": "Training picks from EV training guides, two or more per game. Each pick lists the guides that name it; the EV yield comes from species.json. Read in the browser on 4 Dec 2026.",
+  "sources": {
+    "marriland-swsh": {
+      "game": "swsh",
+      "name": "Marriland",
+      "url": "https://marriland.com/guides/ev-training/sword-shield/"
+    },
+    "serebii-swsh": {
+      "game": "swsh",
+      "name": "Serebii",
+      "url": "https://www.serebii.net/swordshield/evtraining.shtml"
+    },
+    "samurai-swsh": {
+      "game": "swsh",
+      "name": "Samurai Gamers",
+      "url": "https://samurai-gamers.com/pokemon-sword-and-shield/effort-value-training-spots/"
+    },
+    "game8-bdsp": {
+      "game": "bdsp",
+      "name": "Game8",
+      "url": "https://game8.co/games/Pokemon-Brilliant-Diamond-Shining-Pearl/archives/342461"
+    },
+    "segmentnext-bdsp": {
+      "game": "bdsp",
+      "name": "SegmentNext",
+      "url": "https://segmentnext.com/guides/pokemon-bdsp-ev-training"
+    },
+    "marriland-sv": {
+      "game": "sv",
+      "name": "Marriland",
+      "url": "https://marriland.com/guides/ev-training/scarlet-violet/"
+    },
+    "game8-sv": {
+      "game": "sv",
+      "name": "Game8",
+      "url": "https://game8.co/games/Pokemon-Scarlet-Violet/archives/393555"
+    }
+  },
+  "spots": [
+    {
+      "game": "swsh",
+      "stat": "hp",
+      "speciesId": "skwovet",
+      "location": "Route 1",
+      "sources": [
+        "marriland-swsh",
+        "serebii-swsh",
+        "samurai-swsh"
+      ],
+      "levels": "3-6",
+      "note": "Very common in the overworld."
+    },
+    {
+      "game": "swsh",
+      "stat": "hp",
+      "speciesId": "noctowl",
+      "location": "Motostoke Outskirts",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Higher level."
+    },
+    {
+      "game": "swsh",
+      "stat": "atk",
+      "speciesId": "chewtle",
+      "location": "Route 2 (lakeside)",
+      "sources": [
+        "serebii-swsh",
+        "samurai-swsh"
+      ],
+      "levels": "5-7"
+    },
+    {
+      "game": "swsh",
+      "stat": "atk",
+      "speciesId": "timburr",
+      "location": "Galar Mine",
+      "sources": [
+        "marriland-swsh"
+      ]
+    },
+    {
+      "game": "swsh",
+      "stat": "def",
+      "speciesId": "rolycoly",
+      "location": "Galar Mine",
+      "sources": [
+        "serebii-swsh",
+        "samurai-swsh"
+      ],
+      "levels": "11-14"
+    },
+    {
+      "game": "swsh",
+      "stat": "def",
+      "speciesId": "rolycoly",
+      "location": "Route 3, just south of the Galar Mine",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Almost every encounter."
+    },
+    {
+      "game": "swsh",
+      "stat": "def",
+      "speciesId": "carkol",
+      "location": "Galar Mine, Route 4 side entrance",
+      "sources": [
+        "samurai-swsh"
+      ],
+      "levels": "18"
+    },
+    {
+      "game": "swsh",
+      "stat": "spa",
+      "speciesId": "gastly",
+      "location": "Watchtower Ruins (Wild Area)",
+      "sources": [
+        "marriland-swsh",
+        "serebii-swsh"
+      ],
+      "note": "Under several weather conditions."
+    },
+    {
+      "game": "swsh",
+      "stat": "spa",
+      "speciesId": "oddish",
+      "location": "Dappled Grove (Wild Area)",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Under most weather conditions."
+    },
+    {
+      "game": "swsh",
+      "stat": "spa",
+      "speciesId": "budew",
+      "location": "Dappled Grove (Wild Area)",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Under most weather conditions."
+    },
+    {
+      "game": "swsh",
+      "stat": "spa",
+      "speciesId": "vanillite",
+      "location": "Most of the Wild Area",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Only while it snows or in a blizzard."
+    },
+    {
+      "game": "swsh",
+      "stat": "spa",
+      "speciesId": "snom",
+      "location": "Route 8, by Circhester",
+      "sources": [
+        "samurai-swsh"
+      ],
+      "levels": "38-43"
+    },
+    {
+      "game": "swsh",
+      "stat": "spd",
+      "speciesId": "gossifleur",
+      "location": "Route 3",
+      "sources": [
+        "serebii-swsh"
+      ]
+    },
+    {
+      "game": "swsh",
+      "stat": "spd",
+      "speciesId": "blipbug",
+      "location": "Routes 1 and 2",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Random (grass) encounters, not the overworld."
+    },
+    {
+      "game": "swsh",
+      "stat": "spd",
+      "speciesId": "blipbug",
+      "location": "Slumbering Weald",
+      "sources": [
+        "samurai-swsh"
+      ],
+      "levels": "2-3"
+    },
+    {
+      "game": "swsh",
+      "stat": "spd",
+      "speciesId": "duskull",
+      "location": "Watchtower Ruins (Wild Area)",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Under most weather conditions."
+    },
+    {
+      "game": "swsh",
+      "stat": "spd",
+      "speciesId": "nickit",
+      "location": "Route 2",
+      "sources": [
+        "samurai-swsh"
+      ],
+      "levels": "5-7"
+    },
+    {
+      "game": "swsh",
+      "stat": "spe",
+      "speciesId": "rookidee",
+      "location": "Routes 1 and 2",
+      "sources": [
+        "marriland-swsh",
+        "serebii-swsh",
+        "samurai-swsh"
+      ],
+      "levels": "5-7",
+      "note": "Common in the overworld."
+    },
+    {
+      "game": "swsh",
+      "stat": "spe",
+      "speciesId": "zigzagoon",
+      "location": "Route 3, west part near Motostoke",
+      "sources": [
+        "marriland-swsh"
+      ],
+      "note": "Galarian Zigzagoon."
+    },
+    {
+      "game": "swsh",
+      "stat": "spe",
+      "speciesId": "zigzagoon",
+      "location": "Route 2",
+      "sources": [
+        "samurai-swsh"
+      ],
+      "levels": "5-7",
+      "note": "Galarian Zigzagoon."
+    },
+    {
+      "game": "bdsp",
+      "stat": "hp",
+      "speciesId": "bidoof",
+      "location": "Route 201",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "hp",
+      "speciesId": "gastrodon",
+      "location": "Route 218",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "shinx",
+      "location": "Route 202",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "bibarel",
+      "location": "Routes 209 and 212",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "kricketune",
+      "location": "Routes 210 and 212",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "atk",
+      "speciesId": "kricketune",
+      "location": "Routes 201 and 212",
+      "sources": [
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "geodude",
+      "location": "Oreburgh Mine, Ruin Maniac Cave",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "onix",
+      "location": "Oreburgh Mine",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "hippopotas",
+      "location": "Ruin Maniac Cave",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "silcoon",
+      "location": "Eterna Forest",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "cascoon",
+      "location": "Eterna Forest",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "def",
+      "speciesId": "graveler",
+      "location": "Iron Island, Mt. Coronet",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spa",
+      "speciesId": "gastly",
+      "location": "Old Chateau",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spa",
+      "speciesId": "roselia",
+      "location": "Route 212 (north)",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spa",
+      "speciesId": "girafarig",
+      "location": "Valor Lakefront",
+      "sources": [
+        "game8-bdsp"
+      ],
+      "note": "SegmentNext lists it under Sp. Def by mistake; it gives Sp. Atk."
+    },
+    {
+      "game": "bdsp",
+      "stat": "spa",
+      "speciesId": "golduck",
+      "location": "Sendoff Spring",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ],
+      "stage": "postgame"
+    },
+    {
+      "game": "bdsp",
+      "stat": "spd",
+      "speciesId": "tentacool",
+      "location": "Valley Windworks (surfing)",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spd",
+      "speciesId": "tentacruel",
+      "location": "Route 223",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spe",
+      "speciesId": "starly",
+      "location": "Route 201",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spe",
+      "speciesId": "magikarp",
+      "location": "Any route with water (Old Rod)",
+      "sources": [
+        "game8-bdsp"
+      ]
+    },
+    {
+      "game": "bdsp",
+      "stat": "spe",
+      "speciesId": "floatzel",
+      "location": "Route 218",
+      "sources": [
+        "game8-bdsp",
+        "segmentnext-bdsp"
+      ]
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "azurill",
+      "location": "South Province (Area One), by the river near Los Platos",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Fairy helps (sandwich or Grilled Rice Balls)."
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "lechonk",
+      "location": "Around Los Platos",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "wooper",
+      "location": "Around Los Platos",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Paldean Wooper."
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "marill",
+      "location": "South of Levincia",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Encounter Power: Fairy helps."
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "chansey",
+      "location": "Flower fields south of Team Star's Fairy base, or Area Zero's secret cave",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Encounter Power: Normal helps."
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "farigiraf",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "gogoat",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "hp",
+      "speciesId": "dudunsparce-two-segment",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "shinx",
+      "location": "South Province (Area Three), between Mesagoza's east gate and the Pokémon Center",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Electric helps."
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "yungoos",
+      "location": "South Province (Area Three)",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "growlithe",
+      "location": "South Province (Area Three)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "flamigo",
+      "location": "Casseroya Watchtower No. 1 (around level 50), or the lake east of Los Platos",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Encounter Power: Fighting helps."
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "tauros-paldea-combat-breed",
+      "location": "South of Levincia, or east of Porto Marinada",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Paldean Tauros. Encounter Power: Fighting helps."
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "braviary",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "hawlucha",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "atk",
+      "speciesId": "lokix",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "def",
+      "speciesId": "scatterbug",
+      "location": "South Province (Area One), the fields just south of Mesagoza",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Bug helps."
+    },
+    {
+      "game": "sv",
+      "stat": "def",
+      "speciesId": "tarountula",
+      "location": "South Province (Area One), the fields just south of Mesagoza",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Bug helps."
+    },
+    {
+      "game": "sv",
+      "stat": "def",
+      "speciesId": "orthworm",
+      "location": "Asado Desert",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "mid",
+      "note": "Encounter Power: Steel helps."
+    },
+    {
+      "game": "sv",
+      "stat": "def",
+      "speciesId": "corviknight",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "def",
+      "speciesId": "naclstack",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "psyduck",
+      "location": "The stream north of Poco Path Lighthouse, by the bridge to Los Platos",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Water helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "psyduck",
+      "location": "South Province (Area Four)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "toxel",
+      "location": "South Province (Area Four)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "hatenna",
+      "location": "South Province (Area Four)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "mareep",
+      "location": "West of Mesagoza",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Has Static. Encounter Power: Electric helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "flaaffy",
+      "location": "East of Porto Marinada",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "Encounter Power: Electric helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "girafarig",
+      "location": "East of Porto Marinada",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "mid",
+      "note": "Don't fight Farigiraf: it gives HP. Encounter Power: Psychic helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "girafarig",
+      "location": "Area Zero",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "golduck",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spa",
+      "speciesId": "glimmora",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "spoink",
+      "location": "South Province (Area Three), outside Mesagoza's east gate",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Psychic helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "hoppip",
+      "location": "South Province (Area One)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "swablu",
+      "location": "South Province (Area Four)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "gothorita",
+      "location": "Outside Alfornada",
+      "sources": [
+        "marriland-sv"
+      ],
+      "note": "High level. Encounter Power: Psychic helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "floette",
+      "location": "Area Zero, above ground",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "late",
+      "note": "Encounter Power: Fairy helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spd",
+      "speciesId": "altaria",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "rookidee",
+      "location": "The fields and hills south of Mesagoza",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Flying helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "rookidee",
+      "location": "South Province (Area Three)",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "fletchling",
+      "location": "The fields and hills south of Mesagoza",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "early",
+      "note": "Encounter Power: Flying helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "magikarp",
+      "location": "South Paldean Sea",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "wingull",
+      "location": "South Paldean Sea",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "early"
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "cyclizar",
+      "location": "East of Porto Marinada, or south of Levincia",
+      "sources": [
+        "marriland-sv"
+      ],
+      "stage": "mid",
+      "note": "Encounter Power: Dragon helps."
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "jumpluff",
+      "location": "Area Zero, above ground",
+      "sources": [
+        "marriland-sv",
+        "game8-sv"
+      ],
+      "stage": "late",
+      "note": "Marriland: after the credits. Skiploom gives 2 Speed; Hoppip gives none."
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "raichu",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    },
+    {
+      "game": "sv",
+      "stat": "spe",
+      "speciesId": "medicham",
+      "location": "Area Zero",
+      "sources": [
+        "game8-sv"
+      ],
+      "stage": "late"
+    }
+  ]
+}
