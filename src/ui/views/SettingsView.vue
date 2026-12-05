@@ -64,11 +64,11 @@ function reset() {
 
     <div class="card stack">
       <h3>Appearance</h3>
+      <p class="small muted">System follows your phone's light or dark mode.</p>
       <div class="row wrap" role="group" aria-label="Theme">
         <button
           v-for="p in THEME_PREFS"
           :key="p"
-          class="chip"
           :class="{ primary: appTheme.pref.value === p }"
           :aria-pressed="appTheme.pref.value === p"
           @click="appTheme.set(p)"
@@ -76,7 +76,6 @@ function reset() {
           {{ THEME_LABELS[p] }}
         </button>
       </div>
-      <p class="small muted m-0">System follows your phone's light or dark mode.</p>
     </div>
 
     <div class="card">
