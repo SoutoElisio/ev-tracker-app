@@ -33,6 +33,10 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
   - New tab-bar icons.
   - A privacy note in Settings: nothing is collected, and data stays on the device.
   - Then freeze features for the beta (Gate 3).
+- **Home-screen label: EV Ledger.** It's the short name: PWA `short_name` and the Android launcher label. Pixel launchers and Chrome shortcuts cut labels to about 12 characters. "EV Training Ledger" stays everywhere else: install screen, top bar, Settings, store page.
+- **Beta testers: Android only** (the APK or the website). iPhone/Safari comes after 1.0.
+- **Feedback: a Google Form** the owner creates. It asks what happened, which game, and what was expected versus what the app showed. It is anonymous and doesn't collect email addresses. A "Send feedback" link in Settings opens it; the owner supplies the form URL.
+- **Ready for 1.0 when** at least 10 testers have each finished a full EV spread in the real game with every in-game number matching the app, and no open bug loses data or gives wrong EVs.
 - **Signed release APK:** the owner creates and keeps the signing key (password included). It must be backed up in two places, because a lost key means the app can never be updated. Steps go in `docs/ANDROID-GUIDE.md`.
 
 ## Out of scope
