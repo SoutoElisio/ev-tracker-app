@@ -34,7 +34,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
   - A privacy note in Settings: nothing is collected, and data stays on the device.
   - A "Send feedback" link in Settings that opens the owner's anonymous beta form, pre-filled with the current game and the build stamp (both URL-encoded):
     `https://docs.google.com/forms/d/e/1FAIpQLScTcycSMqKmSg5qHyOcF66dSyJ2k8DfjCHGeqOe3dAyKf5hfw/viewform?usp=pp_url&entry.460764683=GAME&entry.2130803649=BUILD`
-    The form asks four things: report type (required), what happened (required), Game (`entry.460764683`) and Build (`entry.2130803649`). If Game is a multiple-choice question, the pre-filled value must match an option's text exactly. Check the option labels against the app's game names before shipping.
+    The form asks four things: report type (required), what happened (required), Game (`entry.460764683`) and Build (`entry.2130803649`). Game and Build are both short-answer questions, so any text works: pass the app's game name as shown ("Sword / Shield" etc.).
   - Then freeze features for the beta (Gate 3).
 - **Home-screen label: EV Ledger.** It's the short name: PWA `short_name` and the Android launcher label. Pixel launchers and Chrome shortcuts cut labels to about 12 characters. "EV Training Ledger" stays everywhere else: install screen, top bar, Settings, store page.
 - **Beta testers: Android only** (the APK or the website). iPhone/Safari comes after 1.0.
