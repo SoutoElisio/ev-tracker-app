@@ -5,6 +5,8 @@ import { useTracker } from '../../store/tracker';
 import { showToast } from '../toast';
 import { backupFileName, saveBackup } from '../backup';
 import { Capacitor } from '@capacitor/core';
+import { appTheme } from '../appTheme';
+import { THEME_LABELS, THEME_PREFS } from '../theme';
 
 const tracker = useTracker();
 const unverified = unverifiedRules();
@@ -58,6 +60,23 @@ function reset() {
       <label class="field"><span>Restore from a file</span><input type="file" accept="application/json,.json" @change="importFile" /></label>
       <label class="field"><span>…or paste a backup</span><textarea v-model="importText" rows="3" /></label>
       <button :disabled="!importText" @click="doImport(importText)">Restore pasted backup</button>
+    </div>
+
+    <div class="card stack">
+      <h3>Appearance</h3>
+      <div class="row wrap" role="group" aria-label="Theme">
+        <button
+          v-for="p in THEME_PREFS"
+          :key="p"
+          class="chip"
+          :class="{ primary: appTheme.pref.value === p }"
+          :aria-pressed="appTheme.pref.value === p"
+          @click="appTheme.set(p)"
+        >
+          {{ THEME_LABELS[p] }}
+        </button>
+      </div>
+      <p class="small muted m-0">System follows your phone's light or dark mode.</p>
     </div>
 
     <div class="card">

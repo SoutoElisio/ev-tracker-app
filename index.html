@@ -8,6 +8,14 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <title>EV Tracker</title>
+    <script>
+      // Pick light or dark before the first paint (src/ui/theme.ts holds the same rule).
+      try {
+        var p = localStorage.getItem('ev-tracker-theme');
+        var d = p === 'dark' || (p !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

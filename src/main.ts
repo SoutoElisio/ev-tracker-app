@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import App from './ui/App.vue';
 import { router } from './ui/router';
 import './ui/style.css';
+import './ui/appTheme';
 import { Capacitor } from '@capacitor/core';
 import { registerSW } from 'virtual:pwa-register';
 
