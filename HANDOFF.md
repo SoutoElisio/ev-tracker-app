@@ -23,6 +23,14 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - Berries take 10 EVs each in all three games, BDSP included. "First berry drops a stat to 100" was Generation IV only (Bulbapedia, Pomeg Berry); some BDSP guides (PokéJungle) repeat it by mistake.
 - No rules are left unverified; Settings hides the "awaiting cross-reference" list while it is empty. A new rule that isn't confirmed gets `"verified": false` and shows up there again.
 
+## Release decisions (owner, 5 Dec 2026)
+- **Name: EV Training Ledger.** It contains no "Pokémon" (store takedown risk). Store and site descriptions say "EV tracker" so searches still find it. No other app with this name was found on 5 Dec 2026; the nearest are "EV Training Tracker" (an itch.io fan beta) and "EV Logger" (a car-charging app).
+- **App ID: `io.github.soutoelisio.evtrainingledger`.** It's based on the owner's GitHub account, which they control. It is permanent once the app is on Google Play. Changing it from the placeholder makes Android treat the app as a new one: export a backup from the old app first, then uninstall it.
+- **Licence: all rights reserved.** There is no LICENSE file, on purpose.
+- **Release candidate:** version 0.9.0, one number for web and Android (from `package.json`). Testers use the website or a signed release APK attached to a GitHub release. No Play Store yet.
+- **RC scope, still to build:** new tab-bar icons, and a privacy note in Settings (nothing is collected; data stays on the device). Then freeze features for the beta (Gate 3).
+- **Signed release APK:** the owner creates and keeps the signing key (password included). It must be backed up in two places, because a lost key means the app can never be updated. Steps go in `docs/ANDROID-GUIDE.md`.
+
 ## Out of scope
 - Poké Jobs (SwSh): players using them for EVs follow a guide already, so there's nothing to track by hand.
 
