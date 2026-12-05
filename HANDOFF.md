@@ -28,7 +28,11 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - **App ID: `io.github.soutoelisio.evtrainingledger`.** It's based on the owner's GitHub account, which they control. It is permanent once the app is on Google Play. Changing it from the placeholder makes Android treat the app as a new one: export a backup from the old app first, then uninstall it.
 - **Licence: all rights reserved.** There is no LICENSE file, on purpose.
 - **Release candidate:** version 0.9.0, one number for web and Android (from `package.json`). Testers use the website or a signed release APK attached to a GitHub release. No Play Store yet.
-- **RC scope, still to build:** new tab-bar icons, and a privacy note in Settings (nothing is collected; data stays on the device). Then freeze features for the beta (Gate 3).
+- **RC scope, still to build:**
+  - **Apply the new name.** The screens still say "EV Tracker": the top bar, the page title, the Settings disclaimer, the Android label (`strings.xml` and `capacitor.config.ts`), the web install name (`vite.config.ts`), the backup file name and share title, and the "not a backup" error message. Define the name once in code, and add a test that keeps the HTML title and the Android label in step with it. Keep the storage keys (`ev-tracker:save`, `ev-tracker-theme`) as they are: renaming them would lose saved data.
+  - New tab-bar icons.
+  - A privacy note in Settings: nothing is collected, and data stays on the device.
+  - Then freeze features for the beta (Gate 3).
 - **Signed release APK:** the owner creates and keeps the signing key (password included). It must be backed up in two places, because a lost key means the app can never be updated. Steps go in `docs/ANDROID-GUIDE.md`.
 
 ## Out of scope
