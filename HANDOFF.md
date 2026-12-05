@@ -20,6 +20,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - Pokérus exists in SwSh and BDSP and doubles EVs, as in earlier games.
 - BDSP vitamins go up to 252 (the 100 limit was Gen 3 to 7 only).
 - No feathers in BDSP. The six EV-lowering berries are in all three games.
+- Berries take 10 EVs each in all three games, BDSP included. "First berry drops a stat to 100" was Generation IV only (Bulbapedia, Pomeg Berry); some BDSP guides (PokéJungle) repeat it by mistake.
 - No rules are left unverified; Settings hides the "awaiting cross-reference" list while it is empty. A new rule that isn't confirmed gets `"verified": false` and shows up there again.
 
 ## Out of scope

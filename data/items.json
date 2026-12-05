@@ -1,9 +1,10 @@
 {
   "sources": {
     "ev": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
-    "mochi": "https://bulbapedia.bulbagarden.net/wiki/Mochi"
+    "mochi": "https://bulbapedia.bulbagarden.net/wiki/Mochi",
+    "berry": "https://bulbapedia.bulbagarden.net/wiki/Pomeg_Berry"
   },
-  "note": "Feather availability in BDSP and berry availability per game are not yet confirmed.",
+  "note": "No feathers in BDSP; EV-lowering berries in all three games (confirmed by the owner, 4 Dec 2026). Each berry takes 10 EVs in these games: dropping a stat above 110 straight to 100 was a Generation IV rule only (Bulbapedia, Pomeg Berry), not BDSP.",
   "items": [
     {
       "id": "hp-up",
@@ -223,7 +224,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     },
     {
       "id": "kelpsy-berry",
@@ -235,7 +236,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     },
     {
       "id": "qualot-berry",
@@ -247,7 +248,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     },
     {
       "id": "hondew-berry",
@@ -259,7 +260,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     },
     {
       "id": "grepa-berry",
@@ -271,7 +272,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     },
     {
       "id": "tamato-berry",
@@ -283,7 +284,7 @@
         "bdsp",
         "sv"
       ],
-      "source": "ev"
+      "source": "berry"
     }
   ]
 }

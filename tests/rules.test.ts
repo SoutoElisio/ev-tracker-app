@@ -74,6 +74,9 @@ describe('items', () => {
     expect(applyItem(spread({ def: 14 }), { kind: 'reduce', stat: 'def', amount: 10 }, SV)).toEqual(spread({ def: 4 }));
     expect(applyItem(spread({ def: 4 }), { kind: 'reduce', stat: 'def', amount: 10 }, SV)).toEqual(spread({}));
   });
+  it('BDSP berries take 10 even above 100 (the drop-to-100 rule was Gen IV only)', () => {
+    expect(applyItem(spread({ hp: 252 }), { kind: 'reduce', stat: 'hp', amount: 10 }, RULES.bdsp)).toEqual(spread({ hp: 242 }));
+  });
   it('Fresh-Start Mochi resets everything', () => {
     expect(applyItem(spread({ atk: 252, spe: 100 }), { kind: 'reset' }, SV)).toEqual(spread({}));
   });
