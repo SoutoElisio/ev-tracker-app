@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
+import { APP_NAME, APP_SHORT_NAME } from './src/appInfo';
 
 // Relative base so the same build works on GitHub Pages (sub-path), localhost and inside Capacitor.
 export default defineConfig({
@@ -20,9 +21,9 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'EV Tracker',
-        short_name: 'EV Tracker',
-        description: 'Track Pokémon Effort Values for Gen 8 and Gen 9. Unofficial fan project.',
+        name: APP_NAME,
+        short_name: APP_SHORT_NAME,
+        description: 'EV tracker for Pokémon Sword/Shield, Brilliant Diamond/Shining Pearl and Scarlet/Violet: log battles and items, see exactly how many EVs each party member has. Unofficial fan project.',
         theme_color: '#13307a',
         background_color: '#0d1117',
         display: 'standalone',

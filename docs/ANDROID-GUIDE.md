@@ -44,7 +44,7 @@ npm test
 ```powershell
 npm run dev
 ```
-- **Expect:** A line `Local: http://localhost:5173/`. Open that address in your browser and you'll see "EV Tracker".
+- **Expect:** A line `Local: http://localhost:5173/`. Open that address in your browser and you'll see "EV Training Ledger".
 - **Stop it** with `Ctrl+C` in the terminal.
 
 ### Step 1.4 (optional): Try it on your phone over Wi-Fi
@@ -94,7 +94,7 @@ git push -u origin main
 ### Step 2.5: Install it on your Android phone
 1. On the phone, open **Chrome** and go to `https://<your-user>.github.io/ev-tracker-app/`.
 2. Tap the **⋮** menu → **Add to Home screen** → **Install** (on some phones it says **Install app**).
-- **Expect:** An "EV Tracker" icon on the home screen. It opens full screen, with no browser address bar.
+- **Expect:** An "EV Ledger" icon on the home screen. It opens full screen, with no browser address bar.
 
 ### Step 2.6: Prove it works offline
 1. Open the app once from the icon, then close it.
@@ -142,13 +142,13 @@ npm run android:open
 
 ### Step 3.5: Install and run it on the phone
 In Android Studio, select your phone in the device dropdown and click the green **Run ▶** button.
-- **Expect:** After a short build, "EV Tracker" opens on the phone and stays installed as a normal app.
+- **Expect:** After a short build, "EV Training Ledger" opens on the phone and stays installed as a normal app.
 
 ### Step 3.6 (alternative to 3.4–3.5): Make an APK file without a cable
 1. In Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
 2. When it finishes, click **locate** in the popup. The file is `android\app\build\outputs\apk\debug\app-debug.apk`.
 3. Copy the file to the phone (Google Drive, USB or email) and open it there. Allow **"Install unknown apps"** for the app you opened it from.
-- **Expect:** The phone installs "EV Tracker".
+- **Expect:** The phone installs "EV Training Ledger" (labelled "EV Ledger" on the home screen).
 - **Note:** This is a *debug* APK, which is fine for you and your testers. It can't go on the Play Store (see Part 4).
 
 **Command-line option** (the same result as 3.6, for scripting):
@@ -168,11 +168,85 @@ The PWA (route A) and the APK (route B) store data separately, even on the same 
 ## Part 4: Later, publishing on the Play Store (not part of the MVP)
 
 These steps are for later. Each one needs a decision from you first.
-1. **Pick the final app name and app ID.** The ID (`appId` in `capacitor.config.ts`, currently a placeholder) can never change after the first release.
-2. **Create an upload key** (Android Studio: **Build → Generate Signed App Bundle**). Back the key up; losing it blocks future updates.
+1. **App name and ID:** decided (EV Training Ledger, `io.github.soutoelisio.evtrainingledger`). The ID can never change after the first Play Store release.
+2. **Signing key:** the one from Part 5. Play also asks you to choose how Google holds it (Play App Signing) the first time.
 3. **Build a release App Bundle** (`.aab`), not a debug APK.
 4. **Create a Google Play Console account** (one-time fee) and fill in the store listing, privacy policy and content rating.
 5. **Payments:** a one-time purchase inside a Play Store app must use Google Play Billing. Check the policy at that time.
+
+## Part 5: Release candidate (0.9.0): your signing key, a signed APK, and moving your data
+
+Debug APKs are fine for you, but testers get a **signed release APK**. You create the signing key once, and every future update must be signed with the same key. Lose it and the app can never be updated again (testers would have to uninstall, losing their data). Nobody else needs the key or its password, including whoever helps you with the code.
+
+### Step 5.1: Create your signing key (one time)
+1. In PowerShell, make a folder outside the project for your keys:
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\keys"
+   ```
+2. Create the key:
+   ```powershell
+   & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\keys\ev-training-ledger.jks" -alias evledger -keyalg RSA -keysize 2048 -validity 10000
+   ```
+3. It asks for a **keystore password**: make up a strong one, type it twice (nothing shows on screen while you type). Then it asks your name, organisation and so on: answer what you like, or press Enter to skip. Answer `yes` to "Is CN=... correct?".
+- **Expect:** `Generating 2,048 bit RSA key pair and self-signed certificate ... for: CN=...` and then `[Storing C:\Users\<you>\keys\ev-training-ledger.jks]`.
+- **If it says the file already exists:** You already have a key. Don't make a new one; use that file.
+
+### Step 5.2: Back up the key and its password (do not skip)
+1. Save the password in your password manager.
+2. Copy `ev-training-ledger.jks` to **two** places that aren't this PC (for example a USB stick and your cloud drive).
+- **Expect:** You can name both places where the `.jks` file is, and you can find the password without this PC.
+
+### Step 5.3: Tell the build where the key is (one time)
+1. Open a new text file in the project:
+   ```powershell
+   notepad android\keystore.properties
+   ```
+   Click **Yes** when Notepad asks to create it.
+2. Paste these four lines, then put your Windows user name and your password in place of the capitals. Use forward slashes `/` in the path:
+   ```
+   storeFile=C:/Users/YOURNAME/keys/ev-training-ledger.jks
+   storePassword=YOURPASSWORD
+   keyAlias=evledger
+   keyPassword=YOURPASSWORD
+   ```
+3. Save and close Notepad. Then check git ignores the file:
+   ```powershell
+   git status --short android
+   ```
+- **Expect:** `git status` prints nothing about `keystore.properties`. The project is set up so this file, and any `.jks` file, never goes into git.
+
+### Step 5.4: Build the signed APK
+```powershell
+npm run android:sync
+```
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"; cd android; .\gradlew.bat assembleRelease; cd ..
+```
+- **Expect:** `BUILD SUCCESSFUL`, and the file `android\app\build\outputs\apk\release\app-release.apk`. If the file is called `app-release-unsigned.apk` instead, the build didn't find `keystore.properties`: redo Step 5.3.
+- **Check the signature:**
+  ```powershell
+  & "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\apksigner.bat" verify --print-certs android\app\build\outputs\apk\release\app-release.apk
+  ```
+  **Expect:** a line `Signer #1 certificate DN: CN=...` showing the name you typed in Step 5.1.
+
+### Step 5.5: Move your own data to the new app (one time)
+The release candidate has a new app ID, so Android treats it as a different app. It installs **next to** the old "EV Tracker"; it doesn't replace it, and it starts empty.
+1. In the **old** EV Tracker app: **Settings → Save backup file**, and save it to Drive or Files.
+- **Expect:** A file named like `ev-tracker-backup-2026-12-05.json` in the place you picked.
+2. Copy `app-release.apk` to the phone and install it (turn Auto Blocker off, install, turn it back on).
+- **Expect:** A new icon labelled **EV Ledger**, next to the old **EV Tracker**.
+3. Open **EV Ledger → Settings → Restore from a file**, and pick the backup from step 1. Confirm.
+- **Expect:** "Backup restored.", and your party and history look the same as in the old app.
+4. Only then, uninstall the old **EV Tracker** (long-press its icon → **Uninstall**).
+- The website (route A) is unaffected: it keeps the same address and its own data.
+
+### Step 5.6: Share it with testers
+Put the APK on a GitHub release so testers have one link, marked as a pre-release:
+```powershell
+Copy-Item android\app\build\outputs\apk\release\app-release.apk ev-training-ledger-0.9.0.apk; gh release create v0.9.0 ev-training-ledger-0.9.0.apk --prerelease --title "0.9.0 release candidate" --notes "Beta for Android testers. Install the APK, or use https://soutoelisio.github.io/ev-tracker-app/. Send feedback from Settings."; Remove-Item ev-training-ledger-0.9.0.apk
+```
+- **Expect:** `gh` prints a link like `https://github.com/SoutoElisio/ev-tracker-app/releases/tag/v0.9.0`. Testers download the APK from there.
+- **Each later beta build:** raise `version` in `package.json` (0.9.1, 0.9.2 ...), then repeat Steps 5.4 and 5.6 with the new number. Testers install it over the old one and keep their data, as long as it's signed with the same key.
 
 ---
 
@@ -185,4 +259,4 @@ These steps are for later. Each one needs a decision from you first.
 | Phone shows an old version (PWA) | The service worker cache updates on the next open | Close the app completely and reopen it with a connection |
 | Phone shows an old version (APK) | You skipped the sync | `npm run android:sync`, then Run ▶ again |
 | Gradle sync fails with a Java/JDK error | Wrong JDK | Android Studio: **Settings → Build Tools → Gradle → Gradle JDK** → pick the bundled **jbr** |
-| "App not installed" on the phone | An older copy is signed differently | Uninstall the old EV Tracker first (back up your data before) |
+| "App not installed" on the phone | An older copy is signed differently | Uninstall the old copy first (save a backup in it before) |

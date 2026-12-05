@@ -1,4 +1,4 @@
-# Handoff: EV Tracker
+# Handoff: EV Training Ledger
 
 Last updated: 2026-12-01 (session 1, MVP build + PWA published).
 
@@ -28,14 +28,17 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - **App ID: `io.github.soutoelisio.evtrainingledger`.** It's based on the owner's GitHub account, which they control. It is permanent once the app is on Google Play. Changing it from the placeholder makes Android treat the app as a new one: export a backup from the old app first, then uninstall it.
 - **Licence: all rights reserved.** There is no LICENSE file, on purpose.
 - **Release candidate:** version 0.9.0, one number for web and Android (from `package.json`). Testers use the website or a signed release APK attached to a GitHub release. No Play Store yet.
-- **RC scope, still to build:**
-  - **Apply the new name.** The screens still say "EV Tracker": the top bar, the page title, the Settings disclaimer, the Android label (`strings.xml` and `capacitor.config.ts`), the web install name (`vite.config.ts`), the backup file name and share title, and the "not a backup" error message. Define the name once in code, and add a test that keeps the HTML title and the Android label in step with it. Keep the storage keys (`ev-tracker:save`, `ev-tracker-theme`) as they are: renaming them would lose saved data.
-  - New tab-bar icons.
-  - A privacy note in Settings: nothing is collected, and data stays on the device.
-  - A "Send feedback" link in Settings that opens the owner's anonymous beta form, pre-filled with the current game and the build stamp (both URL-encoded):
-    `https://docs.google.com/forms/d/e/1FAIpQLScTcycSMqKmSg5qHyOcF66dSyJ2k8DfjCHGeqOe3dAyKf5hfw/viewform?usp=pp_url&entry.460764683=GAME&entry.2130803649=BUILD`
-    The form asks four things: report type (required), what happened (required), Game (`entry.460764683`) and Build (`entry.2130803649`). Game and Build are both short-answer questions, so any text works: pass the app's game name as shown ("Sword / Shield" etc.).
-  - Then freeze features for the beta (Gate 3).
+- **RC 0.9.0 built (5 Dec 2026):**
+  - The name is applied everywhere and defined once in `src/appInfo.ts` (`APP_NAME`, `APP_SHORT_NAME`, `APP_ID`).
+  - The app ID is switched, and the Java package moved to `io/github/soutoelisio/evtrainingledger`.
+  - There is one version for web and Android. `android/app/build.gradle` reads `package.json`; versionCode = major×10000 + minor×100 + patch, so 0.9.0 is 900.
+  - Tab bar uses Tabler Icons (`@tabler/icons-vue`, MIT, credited in Settings → Sources).
+  - Settings has Feedback (the pre-filled form link, `src/ui/feedback.ts`) and Privacy cards.
+  - Release signing reads `android/keystore.properties`. It's git-ignored, as are `*.jks` and `*.keystore`.
+  - `tests/app-identity.test.ts` keeps the name, ID, version and signing setup consistent.
+  - The storage keys still say `ev-tracker` on purpose: renaming them would lose saved data.
+  - The top-bar title stays on one line. On narrow phones the game picker cuts "Brilliant Diamond / Shining Pearl" short.
+- **Next (owner):** `docs/ANDROID-GUIDE.md` Part 5. Create and back up the signing key, build the signed APK, move your own data from the old "EV Tracker" app, then publish the GitHub pre-release v0.9.0 and invite testers.
 - **Home-screen label: EV Ledger.** It's the short name: PWA `short_name` and the Android launcher label. Pixel launchers and Chrome shortcuts cut labels to about 12 characters. "EV Training Ledger" stays everywhere else: install screen, top bar, Settings, store page.
 - **Beta testers: Android only** (the APK or the website). iPhone/Safari comes after 1.0.
 - **Feedback: a Google Form** the owner creates. It asks what happened, which game, and what was expected versus what the app showed. It is anonymous and doesn't collect email addresses. A "Send feedback" link in Settings opens it; the owner supplies the form URL.
@@ -46,7 +49,7 @@ State is an **event log** (`battle`, `item`, `set`). EVs are never stored. `repl
 - Poké Jobs (SwSh): players using them for EVs follow a guide already, so there's nothing to track by hand.
 
 ## Known gaps / next sessions (suggested order)
-1. Part 3 of the guide is done: the debug APK is installed on the owner's phone. The `appId` `io.github.evtracker.app` is a placeholder until the app is named.
+1. Release candidate 0.9.0: the owner runs guide Part 5 (signing key, signed APK, data move, GitHub pre-release), then the beta (Gate 3).
 2. Training picks: more guides per game would strengthen the ranking (BDSP has Game8 plus SegmentNext, which mostly copies Game8; PokéJungle's BDSP guide is behind a bot check). Owner may name guides they trust.
 3. Beta (Gate 3): 10 testers log a full spread.
 4. Later: earlier generations (one module each), the happiness tracker, monetization, and the Play Store (guide Part 4).

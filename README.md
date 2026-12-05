@@ -1,4 +1,4 @@
-# EV Tracker
+# EV Training Ledger
 
 Tracks Pokémon Effort Values (EVs) for **Sword/Shield, Brilliant Diamond/Shining Pearl and Scarlet/Violet** (Gen 8 and Gen 9). It runs in the browser, installs as an offline PWA, and builds as an Android app with Capacitor.
 

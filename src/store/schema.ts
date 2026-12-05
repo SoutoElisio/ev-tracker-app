@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { APP_NAME } from '../appInfo';
 import { GAME_IDS, HELD_ITEMS, STATS } from '../rules/types';
 
 const stat = z.enum(STATS);
@@ -86,6 +87,6 @@ export function parseSave(text: string): SaveFile {
     throw new Error('That file is not valid JSON.');
   }
   const result = saveSchema.safeParse(raw);
-  if (!result.success) throw new Error(`That file is not an EV Tracker backup (${result.error.issues[0]?.message}).`);
+  if (!result.success) throw new Error(`That file is not an ${APP_NAME} backup (${result.error.issues[0]?.message}).`);
   return result.data;
 }

@@ -1,4 +1,4 @@
-package io.github.evtracker.app;
+package io.github.soutoelisio.evtrainingledger;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

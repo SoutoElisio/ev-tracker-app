@@ -144,6 +144,6 @@ describe('tracker store', () => {
   });
 
   it('rejects a file that is not a backup', () => {
-    expect(() => useTracker().importJson('{"hello":1}')).toThrow(/not an EV Tracker backup/);
+    expect(() => useTracker().importJson('{"hello":1}')).toThrow(/not an EV Training Ledger backup/);
   });
 });

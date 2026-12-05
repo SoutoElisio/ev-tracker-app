@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">EV Tracker</string>
-    <string name="title_activity_main">EV Tracker</string>
-    <string name="package_name">io.github.evtracker.app</string>
-    <string name="custom_url_scheme">io.github.evtracker.app</string>
+    <string name="app_name">EV Training Ledger</string>
+    <string name="title_activity_main">EV Ledger</string>
+    <string name="package_name">io.github.soutoelisio.evtrainingledger</string>
+    <string name="custom_url_scheme">io.github.soutoelisio.evtrainingledger</string>
 </resources>

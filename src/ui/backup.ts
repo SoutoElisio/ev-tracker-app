@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { APP_NAME } from '../appInfo';
 
 /** Platform calls used to save a backup; injectable for tests. */
 export interface BackupDeps {
@@ -14,7 +15,7 @@ export interface BackupDeps {
 }
 
 export function backupFileName(now = new Date()): string {
-  return `ev-tracker-backup-${now.toISOString().slice(0, 10)}.json`;
+  return `ev-training-ledger-backup-${now.toISOString().slice(0, 10)}.json`;
 }
 
 const defaultDeps: BackupDeps = {
@@ -24,7 +25,7 @@ const defaultDeps: BackupDeps = {
     return uri;
   },
   async share(uri) {
-    await Share.share({ title: 'EV Tracker backup', dialogTitle: 'Save or send the backup', files: [uri] });
+    await Share.share({ title: `${APP_NAME} backup`, dialogTitle: 'Save or send the backup', files: [uri] });
   },
   download(name, text) {
     const a = document.createElement('a');

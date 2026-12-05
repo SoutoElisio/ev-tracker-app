@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { SOURCE_LABELS, gamesData, speciesData, unverifiedRules } from '../../data';
 import { useTracker } from '../../store/tracker';
 import { showToast } from '../toast';
 import { backupFileName, saveBackup } from '../backup';
 import { Capacitor } from '@capacitor/core';
 import { appTheme } from '../appTheme';
+import { APP_NAME } from '../../appInfo';
+import { feedbackUrl } from '../feedback';
 import { THEME_LABELS, THEME_PREFS } from '../theme';
 
 const tracker = useTracker();
@@ -13,6 +15,7 @@ const unverified = unverifiedRules();
 const importText = ref('');
 const version = __APP_VERSION__;
 const buildTime = __BUILD_TIME__;
+const feedbackLink = computed(() => feedbackUrl(tracker.rules.name, `${version} (${buildTime})`));
 
 const saveLabel = Capacitor.isNativePlatform() ? 'Save backup file' : 'Download backup';
 
@@ -78,6 +81,17 @@ function reset() {
       </div>
     </div>
 
+    <div class="card stack">
+      <h3>Feedback</h3>
+      <p class="small muted">Found a wrong number or something confusing? Tell us in a short, anonymous form. The game and app version are filled in for you.</p>
+      <a class="button" :href="feedbackLink" target="_blank" rel="noopener">Send feedback</a>
+    </div>
+
+    <div class="card stack">
+      <h3>Privacy</h3>
+      <p class="small muted">The app collects nothing: no account, no tracking, no ads. Your Pokémon and history stay on this device. Nothing leaves it unless you export a backup or send feedback yourself.</p>
+    </div>
+
     <div class="card">
       <template v-if="unverified.length">
         <h3>Rules awaiting cross-reference</h3>
@@ -102,8 +116,9 @@ function reset() {
         Rules (Bulbapedia):
         <a v-for="(url, key) in gamesData.sources" :key="key" :href="url" target="_blank" rel="noopener">{{ SOURCE_LABELS[key] ?? key }}</a>
       </p>
+      <p>Icons: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT licence, © Paweł Kuna).</p>
       <p class="muted">
-        EV Tracker {{ version }} (built {{ buildTime }}) is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
+        {{ APP_NAME }} {{ version }} (built {{ buildTime }}) is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
         Pokémon and its names are trademarks of their owners.
       </p>
     </div>

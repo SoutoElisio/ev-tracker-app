@@ -17,7 +17,7 @@ function deps(native: boolean, share?: BackupDeps['share']): BackupDeps & { call
 
 describe('backup', () => {
   it('names the file by date', () => {
-    expect(backupFileName(new Date('2026-12-02T22:00:00Z'))).toBe('ev-tracker-backup-2026-12-02.json');
+    expect(backupFileName(new Date('2026-12-02T22:00:00Z'))).toBe('ev-training-ledger-backup-2026-12-02.json');
   });
 
   it('in the browser, downloads the file', async () => {
