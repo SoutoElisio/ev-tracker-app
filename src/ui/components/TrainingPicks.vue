@@ -41,7 +41,6 @@ const anyNeeds = computed(() => Object.values(props.needs).some((n) => n));
           </span>
           <span v-for="(s, i) in p.spots" :key="i" class="spot small">
             <span>{{ s.location }}<template v-if="s.levels"> · Lv. {{ s.levels }}</template><span v-if="s.stage && !p.stage" class="muted"> · {{ STAGE_LABELS[s.stage] }}</span></span>
-            <span v-if="s.note" class="muted">{{ s.note }}</span>
           </span>
         </button>
       </li>

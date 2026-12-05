@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { species, speciesById, type Species } from '../../data';
+import { species, speciesById, speciesLabel, type Species } from '../../data';
 import { STATS, STAT_LABELS, type GameId } from '../../rules/types';
 import { yieldText } from '../format';
 
@@ -20,7 +20,7 @@ const results = computed<Species[]>(() => {
   const pool = allGames.value ? species : species.filter((s) => s.games.includes(props.game));
   const byStat = STATS.find((s) => STAT_LABELS[s].toLowerCase() === q);
   return pool
-    .filter((s) => (byStat ? s.yield[byStat] > 0 : s.name.toLowerCase().includes(q) || String(s.dex) === q))
+    .filter((s) => (byStat ? s.yield[byStat] > 0 : speciesLabel(s).toLowerCase().includes(q) || String(s.dex) === q))
     .sort((a, b) => (byStat ? b.yield[byStat] - a.yield[byStat] : 0))
     .slice(0, 40);
 });
@@ -45,7 +45,7 @@ function choose(s: Species) {
       <span>{{ label ?? 'Pokémon' }}</span>
       <div v-if="selected && !open" class="row">
         <div class="grow">
-          <strong>{{ selected.name }}</strong>
+          <strong>{{ speciesLabel(selected, game) }}</strong>
           <div class="small muted">#{{ selected.dex }} · {{ yieldText(selected.yield) }}</div>
         </div>
         <button type="button" class="chip" @click="open = true">Change</button>
@@ -64,7 +64,7 @@ function choose(s: Species) {
     </label>
     <div v-if="open && results.length" class="picker-results">
       <button v-for="s in results" :key="s.id" type="button" @click="choose(s)">
-        <span>{{ s.name }} <span class="muted small">#{{ s.dex }}</span></span>
+        <span>{{ speciesLabel(s, allGames ? undefined : game) }} <span class="muted small">#{{ s.dex }}</span></span>
         <span class="small muted">{{ yieldText(s.yield) }}</span>
       </button>
     </div>

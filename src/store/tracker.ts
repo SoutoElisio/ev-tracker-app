@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
-import { items, rulesById, speciesById } from '../data';
+import { items, rulesById, speciesById, speciesLabel } from '../data';
 import { replay } from '../rules/engine';
 import { emptySpread, type EvEvent, type EvSpread, type GameId, type HeldItem } from '../rules/types';
 import { emptySave, parseSave, type Mon, type SaveFile } from './schema';
@@ -145,7 +145,7 @@ export const useTracker = defineStore('tracker', () => {
       kind: 'battle',
       game: game.value,
       speciesId: sp.id,
-      speciesName: sp.name,
+      speciesName: speciesLabel(sp, game.value),
       yield: { ...sp.yield },
       count,
       members,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { speciesById } from '../../data';
+import { speciesById, speciesLabel } from '../../data';
 import { addEvs } from '../../rules/caps';
 import { koBreakdown, koGain } from '../../rules/battle';
 import { overshootAfter, planKos } from '../../rules/planner';
@@ -84,7 +84,7 @@ function log(id = speciesId.value, n = count.value) {
   tracker.logBattle(id, n, selected.value);
   const after = party.value.reduce((t, m) => t + spreadTotal(tracker.evsOf(m.id)), 0);
   showToast({
-    text: `Logged ${n}× ${speciesById.get(id)?.name}: +${after - before} EVs across the party`,
+    text: `Logged ${n}× ${speciesLabel(speciesById.get(id)!, game.value)}: +${after - before} EVs across the party`,
     action: { label: 'Undo', run: tracker.undo },
   });
 }
@@ -101,7 +101,7 @@ function log(id = speciesId.value, n = count.value) {
 
     <template v-else>
       <button v-if="last && lastBattle" class="primary block" :disabled="!selected.length" @click="log(lastBattle.speciesId, lastBattle.count)">
-        Repeat: {{ lastBattle.count }}× {{ last.name }} ({{ yieldText(last.yield) }})
+        Repeat: {{ lastBattle.count }}× {{ speciesLabel(last, game) }} ({{ yieldText(last.yield) }})
       </button>
 
       <div class="card stack">
@@ -131,7 +131,7 @@ function log(id = speciesId.value, n = count.value) {
               <div v-if="row.overshootBy > 0" class="warn-box" role="alert">
                 <template v-if="row.safeKos === 0">
                   <strong>⚠ The next KO overshoots {{ STAT_LABELS[row.stat] }} by {{ row.overshootBy }}.</strong>
-                  Only {{ row.remaining }} left, and each KO gives {{ row.perKo }}. Stop defeating {{ sp.name }}; finish with {{ finishHint(row.leftover, row.stat, game) }}.
+                  Only {{ row.remaining }} left, and each KO gives {{ row.perKo }}. Stop defeating {{ speciesLabel(sp, game) }}; finish with {{ finishHint(row.leftover, row.stat, game) }}.
                 </template>
                 <template v-else>
                   <strong>⚠ {{ row.kos }} KOs overshoot {{ STAT_LABELS[row.stat] }} by {{ row.overshootBy }}.</strong>
@@ -139,7 +139,7 @@ function log(id = speciesId.value, n = count.value) {
                 </template>
               </div>
             </template>
-            <p v-if="!p.perStat.length" class="small muted" style="margin: 0.25rem 0 0">{{ sp.name }} doesn't help any stat that's still short.</p>
+            <p v-if="!p.perStat.length" class="small muted" style="margin: 0.25rem 0 0">{{ speciesLabel(sp, game) }} doesn't help any stat that's still short.</p>
             <div v-if="p.overshoot.length" class="warn-box">
               <strong>⚠ Wasted EVs:</strong> each KO also adds {{ p.overshoot.map((s) => STAT_LABELS[s]).join(', ') }}, already at target.
             </div>
@@ -171,7 +171,7 @@ function log(id = speciesId.value, n = count.value) {
         </ul>
       </div>
       <button class="primary block" :disabled="!sp || !selected.length" @click="log()">
-        Log {{ count }}× {{ sp?.name ?? '…' }}
+        Log {{ count }}× {{ sp ? speciesLabel(sp, game) : '…' }}
       </button>
       <p class="small muted">Max Raid and Tera Raid battles give no EVs, so don't log those.</p>
     </template>

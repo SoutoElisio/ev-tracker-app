@@ -58,8 +58,7 @@
         "serebii-swsh",
         "samurai-swsh"
       ],
-      "levels": "3-6",
-      "note": "Very common in the overworld."
+      "levels": "3-6"
     },
     {
       "game": "swsh",
@@ -68,8 +67,7 @@
       "location": "Motostoke Outskirts",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Higher level."
+      ]
     },
     {
       "game": "swsh",
@@ -109,8 +107,7 @@
       "location": "Route 3, just south of the Galar Mine",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Almost every encounter."
+      ]
     },
     {
       "game": "swsh",
@@ -130,8 +127,7 @@
       "sources": [
         "marriland-swsh",
         "serebii-swsh"
-      ],
-      "note": "Under several weather conditions."
+      ]
     },
     {
       "game": "swsh",
@@ -140,8 +136,7 @@
       "location": "Dappled Grove (Wild Area)",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Under most weather conditions."
+      ]
     },
     {
       "game": "swsh",
@@ -150,8 +145,7 @@
       "location": "Dappled Grove (Wild Area)",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Under most weather conditions."
+      ]
     },
     {
       "game": "swsh",
@@ -160,8 +154,7 @@
       "location": "Most of the Wild Area",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Only while it snows or in a blizzard."
+      ]
     },
     {
       "game": "swsh",
@@ -189,8 +182,7 @@
       "location": "Routes 1 and 2",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Random (grass) encounters, not the overworld."
+      ]
     },
     {
       "game": "swsh",
@@ -209,8 +201,7 @@
       "location": "Watchtower Ruins (Wild Area)",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Under most weather conditions."
+      ]
     },
     {
       "game": "swsh",
@@ -232,8 +223,7 @@
         "serebii-swsh",
         "samurai-swsh"
       ],
-      "levels": "5-7",
-      "note": "Common in the overworld."
+      "levels": "5-7"
     },
     {
       "game": "swsh",
@@ -242,8 +232,7 @@
       "location": "Route 3, west part near Motostoke",
       "sources": [
         "marriland-swsh"
-      ],
-      "note": "Galarian Zigzagoon."
+      ]
     },
     {
       "game": "swsh",
@@ -253,8 +242,7 @@
       "sources": [
         "samurai-swsh"
       ],
-      "levels": "5-7",
-      "note": "Galarian Zigzagoon."
+      "levels": "5-7"
     },
     {
       "game": "bdsp",
@@ -264,8 +252,7 @@
       "sources": [
         "game8-bdsp",
         "pokejungle-bdsp"
-      ],
-      "note": "Very common there."
+      ]
     },
     {
       "game": "bdsp",
@@ -370,8 +357,7 @@
       "sources": [
         "game8-bdsp",
         "pokejungle-bdsp"
-      ],
-      "note": "PokéJungle: with Geodude, the only Pokémon in the Ruin Maniac Cave."
+      ]
     },
     {
       "game": "bdsp",
@@ -414,8 +400,7 @@
       "sources": [
         "game8-bdsp",
         "pokejungle-bdsp"
-      ],
-      "note": "PokéJungle: every encounter in the Old Chateau."
+      ]
     },
     {
       "game": "bdsp",
@@ -435,8 +420,7 @@
       "location": "Valor Lakefront",
       "sources": [
         "game8-bdsp"
-      ],
-      "note": "SegmentNext lists it under Sp. Def by mistake; it gives Sp. Atk."
+      ]
     },
     {
       "game": "bdsp",
@@ -479,8 +463,7 @@
       "sources": [
         "game8-bdsp",
         "pokejungle-bdsp"
-      ],
-      "note": "Very common there."
+      ]
     },
     {
       "game": "bdsp",
@@ -511,8 +494,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Fairy helps (sandwich or Grilled Rice Balls)."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -532,8 +514,7 @@
       "sources": [
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Paldean Wooper."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -542,8 +523,7 @@
       "location": "South of Levincia",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Encounter Power: Fairy helps."
+      ]
     },
     {
       "game": "sv",
@@ -552,8 +532,7 @@
       "location": "Flower fields south of Team Star's Fairy base, or Area Zero's secret cave",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Encounter Power: Normal helps."
+      ]
     },
     {
       "game": "sv",
@@ -594,8 +573,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Electric helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -625,8 +603,7 @@
       "location": "Casseroya Watchtower No. 1 (around level 50), or the lake east of Los Platos",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Encounter Power: Fighting helps."
+      ]
     },
     {
       "game": "sv",
@@ -635,8 +612,7 @@
       "location": "South of Levincia, or east of Porto Marinada",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Paldean Tauros. Encounter Power: Fighting helps."
+      ]
     },
     {
       "game": "sv",
@@ -677,8 +653,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Bug helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -689,8 +664,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Bug helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -700,8 +674,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "mid",
-      "note": "Encounter Power: Steel helps."
+      "stage": "mid"
     },
     {
       "game": "sv",
@@ -731,8 +704,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Water helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -771,8 +743,7 @@
       "location": "West of Mesagoza",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Has Static. Encounter Power: Electric helps."
+      ]
     },
     {
       "game": "sv",
@@ -781,8 +752,7 @@
       "location": "East of Porto Marinada",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "Encounter Power: Electric helps."
+      ]
     },
     {
       "game": "sv",
@@ -792,8 +762,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "mid",
-      "note": "Don't fight Farigiraf: it gives HP. Encounter Power: Psychic helps."
+      "stage": "mid"
     },
     {
       "game": "sv",
@@ -835,8 +804,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Psychic helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -865,8 +833,7 @@
       "location": "Outside Alfornada",
       "sources": [
         "marriland-sv"
-      ],
-      "note": "High level. Encounter Power: Psychic helps."
+      ]
     },
     {
       "game": "sv",
@@ -877,8 +844,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "late",
-      "note": "Encounter Power: Fairy helps."
+      "stage": "late"
     },
     {
       "game": "sv",
@@ -898,8 +864,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Flying helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -919,8 +884,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "early",
-      "note": "Encounter Power: Flying helps."
+      "stage": "early"
     },
     {
       "game": "sv",
@@ -950,8 +914,7 @@
       "sources": [
         "marriland-sv"
       ],
-      "stage": "mid",
-      "note": "Encounter Power: Dragon helps."
+      "stage": "mid"
     },
     {
       "game": "sv",
@@ -962,8 +925,7 @@
         "marriland-sv",
         "game8-sv"
       ],
-      "stage": "late",
-      "note": "Marriland: after the credits. Skiploom gives 2 Speed; Hoppip gives none."
+      "stage": "late"
     },
     {
       "game": "sv",

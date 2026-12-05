@@ -73,6 +73,8 @@ const speciesSchema = z.object({
       form: z.string().optional(),
       yield: spreadSchema,
       games: z.array(gameIdSchema).min(1),
+      /** Regional forms with the same yield, folded into this entry. */
+      variants: z.array(z.object({ name: z.string(), games: z.array(gameIdSchema).min(1) })).optional(),
     }),
   ),
 });
@@ -89,6 +91,15 @@ export const games: GameInfo[] = gamesData.games;
 export const items: ItemInfo[] = itemsData.items;
 export const species: Species[] = speciesData.species;
 export const speciesById = new Map(species.map((s) => [s.id, s]));
+
+/**
+ * A species' name plus any regional forms that yield the same EVs, e.g. "Wooper / Paldean Wooper".
+ * With a game, only forms found in that game; without one, all of them.
+ */
+export function speciesLabel(sp: Species, game?: GameId): string {
+  const variants = (sp.variants ?? []).filter((v) => !game || v.games.includes(game)).map((v) => v.name);
+  return [sp.name, ...variants].join(' / ');
+}
 
 function flatten(g: GameInfo): GameRules {
   const r = g.rules;
@@ -157,7 +168,6 @@ const spotsSchema = z.object({
       sources: z.array(z.string()).min(1),
       stage: z.enum(STAGES).optional(),
       levels: z.string().optional(),
-      note: z.string().optional(),
     }),
   ),
 });
@@ -186,7 +196,7 @@ export function trainingPicks(game: GameId, stat: (typeof STATS)[number]): Train
       const sp = speciesById.get(s.speciesId)!;
       return {
         ...s,
-        name: sp.name,
+        name: speciesLabel(sp, game),
         yield: sp.yield[stat],
         agreeing: guidesFor(s.speciesId),
         links: s.sources.map((k) => ({ name: spotsData.sources[k]!.name, url: spotsData.sources[k]!.url })),
@@ -201,7 +211,7 @@ export type TrainingSpecies = {
   yield: number;
   /** Shared stage when every spot has the same one. */
   stage?: Stage;
-  spots: Pick<Spot, 'location' | 'stage' | 'levels' | 'note'>[];
+  spots: Pick<Spot, 'location' | 'stage' | 'levels'>[];
 };
 
 /** trainingPicks() grouped so each species appears once, in the same order, with all its spots. */
@@ -209,7 +219,7 @@ export function trainingSpecies(game: GameId, stat: (typeof STATS)[number]): Tra
   const groups = new Map<string, TrainingSpecies>();
   for (const p of trainingPicks(game, stat)) {
     const g = groups.get(p.speciesId) ?? { speciesId: p.speciesId, name: p.name, yield: p.yield, spots: [] };
-    g.spots.push({ location: p.location, stage: p.stage, levels: p.levels, note: p.note });
+    g.spots.push({ location: p.location, stage: p.stage, levels: p.levels });
     groups.set(p.speciesId, g);
   }
   for (const g of groups.values()) {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { games, gamesData, items, rulesById, species, speciesById, unverifiedRules } from '../src/data';
+import { games, gamesData, items, rulesById, species, speciesById, speciesLabel, unverifiedRules } from '../src/data';
 import { GAME_IDS, STATS, spreadTotal } from '../src/rules/types';
 
 function loadBulbapedia() {
@@ -93,5 +93,18 @@ describe('species.json', () => {
       if (!candidates.includes(ours)) mismatches.push(`${s.id} (#${dex}) ours=${ours} bulbapedia=${candidates.join('|')}`);
     }
     expect(mismatches).toEqual([]);
+  });
+});
+
+describe('regional variants', () => {
+  it('names a same-yield regional form alongside the species, only in games that have it', () => {
+    const wooper = speciesById.get('wooper')!;
+    expect(speciesLabel(wooper, 'sv')).toBe('Wooper / Paldean Wooper');
+    expect(speciesLabel(wooper, 'bdsp')).toBe('Wooper');
+    expect(speciesLabel(speciesById.get('zigzagoon')!, 'swsh')).toBe('Zigzagoon / Galarian Zigzagoon');
+  });
+  it('keeps a regional form with a different yield as its own entry', () => {
+    expect(speciesById.get('meowth-galar')?.name).toBe('Galarian Meowth');
+    expect(speciesById.get('meowth-galar')?.yield).not.toEqual(speciesById.get('meowth')?.yield);
   });
 });
