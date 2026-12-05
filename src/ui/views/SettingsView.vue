@@ -6,7 +6,7 @@ import { showToast } from '../toast';
 import { backupFileName, saveBackup } from '../backup';
 import { Capacitor } from '@capacitor/core';
 import { appTheme } from '../appTheme';
-import { APP_NAME } from '../../appInfo';
+import { APP_AUTHOR, APP_NAME } from '../../appInfo';
 import { feedbackUrl } from '../feedback';
 import { THEME_LABELS, THEME_PREFS } from '../theme';
 
@@ -118,7 +118,7 @@ function reset() {
       </p>
       <p>Icons: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT licence, © Paweł Kuna).</p>
       <p class="muted">
-        {{ APP_NAME }} {{ version }} (built {{ buildTime }}) is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
+        {{ APP_NAME }} {{ version }} (built {{ buildTime }}) by {{ APP_AUTHOR }} is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company.
         Pokémon and its names are trademarks of their owners.
       </p>
     </div>

@@ -2,6 +2,8 @@
 export const APP_NAME = 'EV Training Ledger';
 /** Under the home-screen icon: some launchers cut labels at about 12 characters. */
 export const APP_SHORT_NAME = 'EV Ledger';
+/** The creator's pen name (owner decision, 5 Dec 2026): Settings disclaimer, page metadata, store and website credits. */
+export const APP_AUTHOR = 'LordJokester';
 /** Android package / Capacitor app ID. Permanent once on Google Play. */
 export const APP_ID = 'io.github.soutoelisio.evtrainingledger';
 

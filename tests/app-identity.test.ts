@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { APP_ID, APP_NAME, APP_SHORT_NAME, androidVersionCode } from '../src/appInfo';
+import { APP_AUTHOR, APP_ID, APP_NAME, APP_SHORT_NAME, androidVersionCode } from '../src/appInfo';
 import capConfig from '../capacitor.config';
 
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -21,6 +21,12 @@ describe('app identity (owner decisions, 5 Dec 2026)', () => {
     expect(capConfig.appName).toBe(APP_NAME);
     expect(strings).toContain(`<string name="app_name">${APP_NAME}</string>`);
     expect(strings).toContain(`<string name="title_activity_main">${APP_SHORT_NAME}</string>`);
+  });
+
+  it('credits the creator by pen name in Settings and the page metadata', () => {
+    expect(APP_AUTHOR).toBe('LordJokester');
+    expect(read('src/ui/views/SettingsView.vue')).toContain('by {{ APP_AUTHOR }} is an unofficial fan project');
+    expect(read('index.html')).toContain(`<meta name="author" content="${APP_AUTHOR}" />`);
   });
 
   it('has its permanent app ID everywhere', () => {
